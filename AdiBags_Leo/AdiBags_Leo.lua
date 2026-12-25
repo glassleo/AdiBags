@@ -21178,11 +21178,11 @@ function Zigi:CheckItem(id, bag, slot, bypass)
 							match = true
 						end
 					elseif string.match(v, "Item:(%d+):%d+") then
-						if (C_Item.GetItemCount(tonumber(string.match(v, "Item:(%d+):%d+") or 0)) >= tonumber(string.match(v, "Item:%d+:(%d+)") or 0)) then
+						if (C_Item.GetItemCount(tonumber(string.match(v, "Item:(%d+):%d+") or 0), true, false, true) >= tonumber(string.match(v, "Item:%d+:(%d+)") or 0)) then
 							match = true
 						end
 					elseif string.match(v, "Item:(%d+)") then
-						if (C_Item.GetItemCount(tonumber(string.match(v, "Item:(%d+)") or 0)) >= 1) then
+						if (C_Item.GetItemCount(tonumber(string.match(v, "Item:(%d+)") or 0), true, false, true) >= 1) then
 							match = true
 						end
 					elseif string.match(v, "Currency:(%d+):%d+") then
