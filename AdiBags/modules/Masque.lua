@@ -27,10 +27,6 @@ local mod = addon:NewModule('Masque', 'ABEvent-1.0')
 mod.uiName = L['Masque']
 mod.uiDesc = L['Support for skinning item buttons with Masque.']
 
-local function isBankButton(button)
-	return not not addon.BAG_IDS.BANK[button.bag]
-end
-
 local function isMasqueGroupEnabled(group)
 	return not group.db.Disabled
 end
@@ -44,11 +40,8 @@ function mod:OnEnable()
 
 	self.BackpackGroup = Masque:Group(addonName, L["Backpack"])
 	self.BackpackGroup:RegisterCallback(self.OnMasqueGroupChange, self)
-	self.BankGroup = Masque:Group(addonName, L["Bank"])
-	self.BankGroup:RegisterCallback(self.OnMasqueGroupChange, self)
 
 	self.BackpackButtonPool = addon:GetPool("ItemButton")
-	self.BankButtonPool = addon:GetPool("BankItemButton")
 
 	self:RegisterMessage("AdiBags_AcquireButton", "OnAcquireButton")
 	self:RegisterMessage("AdiBags_ReleaseButton", "OnReleaseButton")
@@ -70,13 +63,6 @@ function mod:OnDisable()
 	if self.BackpackGroup then
 		self.BackpackGroup:Delete()
 	end
-	if self.BankGroup then
-		self.BankGroup:Delete()
-	end
-end
-
-function mod:ComputeButtonMasqueGroup(button)
-	return isBankButton(button) and self.BankGroup or self.BackpackGroup
 end
 
 function mod:OnMasqueGroupChange(masqueGroupName, skinId, backdrop, shadow, gloss, colors, disabled)
@@ -85,32 +71,30 @@ function mod:OnMasqueGroupChange(masqueGroupName, skinId, backdrop, shadow, glos
 end
 
 function mod:AddAllActiveButtonsToGroups()
-	for _, pool in ipairs({ [1] = self.BackpackButtonPool, [2] = self.BankButtonPool }) do
-		if pool.IterateActiveObjects then
-			for button in pool:IterateActiveObjects() do
-				self:AddButtonToMasqueGroup(self:ComputeButtonMasqueGroup(button), button)
-			end
+	local pool = self.BackpackButtonPool
+	if pool and pool.IterateActiveObjects then
+		for button in pool:IterateActiveObjects() do
+			self:AddButtonToMasqueGroup(self.BackpackGroup, button)
 		end
 	end
 end
 
 function mod:RemoveAllActiveButtonsFromGroups()
-	for _, pool in ipairs({ [1] = self.BackpackButtonPool, [2] = self.BankButtonPool }) do
-		if pool.IterateActiveObjects then
-			for button in pool:IterateActiveObjects() do
-				local group = self:ComputeButtonMasqueGroup(button)
-				self:RemoveButtonFromMasqueGroup(group, button, not self:IsEnabled() or not isMasqueGroupEnabled(group))
-			end
+	local pool = self.BackpackButtonPool
+	if pool and pool.IterateActiveObjects then
+		for button in pool:IterateActiveObjects() do
+			local group = self.BackpackGroup
+			self:RemoveButtonFromMasqueGroup(group, button, not self:IsEnabled() or not isMasqueGroupEnabled(group))
 		end
 	end
 end
 
 function mod:OnAcquireButton(event, button)
-	self:AddButtonToMasqueGroup(self:ComputeButtonMasqueGroup(button), button)
+	self:AddButtonToMasqueGroup(self.BackpackGroup, button)
 end
 
 function mod:OnReleaseButton(event, button)
-	self:RemoveButtonFromMasqueGroup(self:ComputeButtonMasqueGroup(button), button)
+	self:RemoveButtonFromMasqueGroup(self.BackpackGroup, button)
 end
 
 function mod:AddButtonToMasqueGroup(group, button)

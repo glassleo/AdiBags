@@ -116,13 +116,10 @@ local ZigiItems = {
 	[187786] = "Mythic Keystone", -- Timeworn Keystone
 
 
-	--[[ ! Bank Stuff ! ]]--
-
-	[6948]   = "Bank Items#Junk", -- Hearthstone
-	[138393] = "Bank Items#Junk", -- Essence Swapper
-
-
 	--[[ ! Stuff ! ]]--
+
+	[6948]   = "Stuff#Junk", -- Hearthstone
+	[138393] = "Stuff#Junk", -- Essence Swapper
 
 	-- Teleport Item
 	[249699] = "Stuff#Junk", -- Shadowguard Translocator

@@ -113,7 +113,6 @@ local function ResetButton_OnClick(widget, button)
 end
 
 function mod:OnBagFrameCreated(bag)
-	if bag.isBank then return end
 	self.container = bag:GetFrame()
 	self.button = self.container:CreateModuleButton("N", 10, ResetButton_OnClick, {
 		L["Reset new items"],
@@ -126,10 +125,6 @@ function mod:OnBagFrameCreated(bag)
 end
 
 function mod:UpdateButton(event, button)
-	if addon.BAG_IDS.BANK[button.bag] then
-		self:StopButtonGlow(event, button)
-		return
-	end
 	local isNew = self:IsNew(button.bag, button.slot, button.itemLink)
 	self:ShowLegacyGlow(button, isNew and mod.db.profile.highlight == "legacy")
 	self:ShowBlizzardGlow(button, isNew and mod.db.profile.highlight == "blizzard")
@@ -160,8 +155,7 @@ function mod:IsNew(bag, slot, link)
 		return false
 	elseif newItems[link] then
 		return true
-	elseif not addon.BAG_IDS.BANK[bag]
-		and C_NewItems.IsNewItem(bag, slot)
+	elseif C_NewItems.IsNewItem(bag, slot)
 		and not IsBattlePayItem(bag, slot)
 		and (not self.db.profile.ignoreJunk or addon:GetContainerItemQuality(bag, slot) ~= ITEM_QUALITY_POOR)
 	then

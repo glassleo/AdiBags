@@ -32,7 +32,6 @@ local GetContainerNumSlots = C_Container and _G.C_Container.GetContainerNumSlots
 local NUM_BAG_SLOTS = _G.NUM_BAG_SLOTS
 local NUM_REAGENTBAG_SLOTS = _G.NUM_REAGENTBAG_SLOTS
 local NUM_TOTAL_EQUIPPED_BAG_SLOTS = _G.NUM_TOTAL_EQUIPPED_BAG_SLOTS
-local NUM_BANKBAGSLOTS = 0
 local NUM_CONTAINER_FRAMES = _G.NUM_CONTAINER_FRAMES
 local pairs = _G.pairs
 --GLOBALS>
@@ -68,6 +67,7 @@ do
 end
 
 function addon:GetContainerFrame(id, spawn)
+	if not self.BAG_IDS.BAGS[id] then return end
 	for _, frame in pairs(containersFrames) do
 		if frame:IsShown() and frame:GetID() == id then
 			return frame

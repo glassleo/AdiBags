@@ -31,57 +31,24 @@ addon.isWrath = WOW_PROJECT_ID == WOW_PROJECT_WRATH_CLASSIC
 --<GLOBALS
 local _G = _G
 local BACKPACK_CONTAINER = _G.BACKPACK_CONTAINER or ( Enum.BagIndex and Enum.BagIndex.Backpack ) or 0
-local REAGENTBAG_CONTAINER = ( Enum.BagIndex and Enum.BagIndex.REAGENTBAG_CONTAINER ) or 5
-local BANK_CONTAINER = _G.BANK_CONTAINER or ( Enum.BagIndex and Enum.BagIndex.Bank ) or -1
-local REAGENTBANK_CONTAINER = _G.REAGENTBANK_CONTAINER or ( Enum.BagIndex and Enum.BagIndex.Reagentbank ) or -3
 local NUM_BAG_SLOTS = _G.NUM_BAG_SLOTS
-local NUM_REAGENTBAG_SLOTS = _G.NUM_REAGENTBAG_SLOTS
 local NUM_TOTAL_EQUIPPED_BAG_SLOTS = _G.NUM_TOTAL_EQUIPPED_BAG_SLOTS
-local NUM_BANKBAGSLOTS = 0
 local pairs = _G.pairs
 --GLOBALS>
 
 -- Backpack and bags
 local BAGS = { [BACKPACK_CONTAINER] = BACKPACK_CONTAINER }
 
-local BANK = {}
-local BANK_ONLY = {}
-local REAGENTBANK_ONLY = {}
-
 if addon.isRetail then
 
 	-- Bags
 	for i = 1, NUM_TOTAL_EQUIPPED_BAG_SLOTS do BAGS[i] = i end
-
-	-- Base bank bags
-	BANK_ONLY = { [BANK_CONTAINER] = BANK_CONTAINER }
-	for i = NUM_TOTAL_EQUIPPED_BAG_SLOTS + 1, NUM_TOTAL_EQUIPPED_BAG_SLOTS + NUM_BANKBAGSLOTS do BANK_ONLY[i] = i end
-
-	--- Reagent bank bags
-	REAGENTBANK_ONLY = { [REAGENTBANK_CONTAINER] = REAGENTBANK_CONTAINER }
-
-	-- All bank bags
-	for _, bags in ipairs { BANK_ONLY, REAGENTBANK_ONLY } do
-		for id in pairs(bags) do BANK[id] = id end
-	end
 else
 	for i = 1, NUM_BAG_SLOTS do BAGS[i] = i end
-	BANK = { [BANK_CONTAINER] = BANK_CONTAINER }
-	for i = NUM_BAG_SLOTS + 1, NUM_BAG_SLOTS + NUM_BANKBAGSLOTS do BANK[i] = i end
-end
-
--- All bags
-local ALL = {}
-for _, bags in ipairs { BAGS, BANK } do
-	for id in pairs(bags) do ALL[id] = id end
 end
 
 addon.BAG_IDS = {
 	BAGS = BAGS,
-	BANK = BANK,
-	BANK_ONLY = BANK_ONLY,
-	REAGENTBANK_ONLY = REAGENTBANK_ONLY,
-	ALL = ALL
 }
 
 addon.FAMILY_TAGS = {
@@ -149,12 +116,10 @@ addon.DEFAULT_SETTINGS = {
 		positions = {
 			anchor = { point = "BOTTOMRIGHT", xOffset = -32, yOffset = 200 },
 			Backpack = { point = "BOTTOMRIGHT", xOffset = -32, yOffset = 200 },
-			Bank = { point = "TOPLEFT", xOffset = 32, yOffset = -104 },
 		},
 		scale = 1.0,
 		columnWidth = {
 			Backpack = 4,
-			Bank = 6,
 		},
 		maxHeight = 0.60,
 		qualityHighlight = true,
@@ -180,20 +145,6 @@ addon.DEFAULT_SETTINGS = {
 				insets = 3,
 				color = { 0, 0, 0, 1 },
 			},
-			bank = {
-				background = "Blizzard Dialog Background",
-				border = "Blizzard Tooltip",
-				borderWidth = 16,
-				insets = 3,
-				color = { 0, 0, 0.0, 1 },
-			},
-			reagentBank = {
-				background = "Blizzard Dialog Background",
-				border = "Blizzard Tooltip",
-				borderWidth = 16,
-				insets = 3,
-				color = { 0, 0.0, 0, 1 },
-			},
 			themes = {
 				default = {
 					backpack = {
@@ -205,31 +156,11 @@ addon.DEFAULT_SETTINGS = {
 						bagFont = addon.BagFontDefault,
 						sectionFont = addon.SectionFontDefault,
 					},
-					bank = {
-						background = "Blizzard Dialog Background",
-						border = "Blizzard Tooltip",
-						borderWidth = 16,
-						insets = 3,
-						color = { 0, 0, 0.0, 1 },
-						bagFont = addon.BagFontDefault,
-						sectionFont = addon.SectionFontDefault,
-
-					},
-					reagentBank = {
-						background = "Blizzard Dialog Background",
-						border = "Blizzard Tooltip",
-						borderWidth = 16,
-						insets = 3,
-						color = { 0, 0.0, 0, 1 },
-						bagFont = addon.BagFontDefault,
-						sectionFont = addon.SectionFontDefault,
-					},
 				},
 			},
 		},
 		rightClickConfig = true,
 		autoOpen = true,
-		autoDeposit = false,
 		compactLayout = false,
 		gridLayout = false,
 	},

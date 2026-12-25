@@ -24,13 +24,10 @@ local L = addon.L
 
 --<GLOBALS
 local _G = _G
-local BankFrame = _G.BankFrame
 local OpenAllBags = _G.OpenAllBags
 local CloseAllBags = _G.CloseAllBags
 local IsBagOpen = _G.IsBagOpen
 local SortBags = C_Container and _G.C_Container.SortBags or _G.SortBags
-local SortBankBags = C_Container and _G.C_Container.SortBankBags or _G.SortBankBags
-local SortReagentBankBags = C_Container and _G.C_Container.SortReagentBankBags or _G.SortReagentBankBags
 local ipairs = _G.ipairs
 local pairs = _G.pairs
 local setmetatable = _G.setmetatable
@@ -98,7 +95,7 @@ function bagProto:Open()
 		-- bag update fix
 		C_Timer.After(0.1, function()
 			-- Force refresh all bags
-			addon:SendMessage('AdiBags_BagUpdated', { [-3] = true, [-1] = true, [0] = true, [1] = true, [2] = true, [3] = true, [4] = true, [5] = true, [6] = true, [7] = true, [8] = true, [9] = true, [10] = true, [11] = true, })
+			addon:SendMessage('AdiBags_BagUpdated', self.bagIds)
 			addon:SendMessage('AdiBags_FiltersChanged')
 			--addon:SendMessage("AdiBags_UpdateAllButtons")
 		end)
@@ -149,7 +146,7 @@ function bagProto:GetFrame()
 end
 
 function bagProto:CreateFrame()
-	return addon:CreateContainerFrame(self.bagName, self.isBank, self)
+	return addon:CreateContainerFrame(self.bagName, self)
 end
 
 --------------------------------------------------------------------------------
@@ -162,12 +159,11 @@ local function CompareBags(a, b)
 	return a.order < b.order
 end
 
-function addon:NewBag(name, order, isBank, ...)
-	self:Debug('NewBag', name, order, isBank, ...)
+function addon:NewBag(name, order, ...)
+	self:Debug('NewBag', name, order, ...)
 	local bag = addon:NewModule(name, bagProto, 'ABEvent-1.0', ...)
 	bag.bagName = name
-	bag.bagIds = addon.BAG_IDS[isBank and "BANK" or "BAGS"]
-	bag.isBank = isBank
+	bag.bagIds = addon.BAG_IDS.BAGS
 	bag.order = order
 	tinsert(bags, bag)
 	tsort(bags, CompareBags)
@@ -210,7 +206,7 @@ end
 
 do
 	-- L["Backpack"]
-	local backpack = addon:NewBag("Backpack", 10, false, 'AceHook-3.0')
+	local backpack = addon:NewBag("Backpack", 10, 'AceHook-3.0')
 
 	function backpack:PostEnable()
 		addon:EnableHooks()
@@ -240,82 +236,6 @@ do
 		addon:DisableHooks()
 	end
 end
-
---------------------------------------------------------------------------------
--- Bank
---------------------------------------------------------------------------------
-
---do
---	-- L["Bank"]
---	local bank = addon:NewBag("Bank", 20, true, 'AceHook-3.0')
---
---	local UIHider = CreateFrame("Frame")
---	UIHider:Hide()
---
---	local function NOOP() end
---
---	function bank:PostEnable()
---		self:RegisterMessage('AdiBags_InteractingWindowChanged')
---
---		self:RawHookScript(BankFrame, "OnEvent", NOOP, true)
---		self:RawHookScript(BankFrame, "OnShow", NOOP, true)
---		self:RawHookScript(BankFrame, "OnHide", NOOP, true)
---		self:RawHook(BankFrame, "GetRight", "BankFrameGetRight", true)
---		self:Hook(BankFrame, "Show", "Open", true)
---		self:Hook(BankFrame, "Hide", "Close", true)
---
---		BankFrame:SetParent(UIHider)
---
---		if addon:GetInteractingWindow() == "BANKFRAME" then
---			self:Open()
---		end
---	end
---
---	function bank:PostDisable()
---		if addon:GetInteractingWindow() == "BANKFRAME" then
---			self.hooks[BankFrame].Show(BankFrame)
---		end
---		BankFrame:SetParent(UIParent)
---	end
---
---	function bank:AdiBags_InteractingWindowChanged(event, new, old)
---		if new == 'BANKFRAME' and not self:IsOpen() then
---			self:Open()
---		elseif old == 'BANKFRAME' and self:IsOpen() then
---			self:Close()
---		end
---	end
---
---	function bank:CanOpen()
---		return self:IsEnabled() and addon:GetInteractingWindow() == "BANKFRAME"
---	end
---
---	function bank:PreOpen()
---		self.hooks[BankFrame].Show(BankFrame)
---		if addon.isRetail and addon.db.profile.autoDeposit and not IsModifierKeyDown() then
---			DepositReagentBank()
---		end
---	end
---
---	function bank:PostClose()
---		self.hooks[BankFrame].Hide(BankFrame)
---		C_Bank.CloseBankFrame()
---	end
---
---	function bank:Sort(isReagentBank)
---		PlaySound(SOUNDKIT.UI_BAG_SORTING_01)
---		if isReagentBank then
---			SortReagentBankBags()
---		else
---			SortBankBags()
---		end
---	end
---
---	function bank:BankFrameGetRight()
---		return 0
---	end
---
---end
 
 --------------------------------------------------------------------------------
 -- Helper for modules

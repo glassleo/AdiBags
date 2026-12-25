@@ -27,19 +27,12 @@ local _G = _G
 local BACKPACK_CONTAINER = _G.BACKPACK_CONTAINER or ( Enum.BagIndex and Enum.BagIndex.Backpack ) or 0
 local REAGENTBAG_CONTAINER = ( Enum.BagIndex and Enum.BagIndex.REAGENTBAG_CONTAINER ) or 5
 local band = _G.bit.band
-local BankFrame = _G.BankFrame
-local BANK_BAG = _G.BANK_BAG
-local BANK_BAG_PURCHASE = _G.BANK_BAG_PURCHASE
-local BANK_CONTAINER = _G.BANK_CONTAINER or ( Enum.BagIndex and Enum.BagIndex.Bank ) or -1
 local ClearCursor = _G.ClearCursor
 local ContainerIDToInventoryID = C_Container and _G.C_Container.ContainerIDToInventoryID or _G.ContainerIDToInventoryID
-local COSTS_LABEL = _G.COSTS_LABEL
 local CreateFrame = _G.CreateFrame
 local CursorHasItem = _G.CursorHasItem
 local CursorUpdate = _G.CursorUpdate
 local GameTooltip = _G.GameTooltip
-local GetBankSlotCost = _G.GetBankSlotCost
-local GetCoinTextureString = _G.GetCoinTextureString
 local GetContainerItemID = C_Container and _G.C_Container.GetContainerItemID or _G.GetContainerItemID
 local GetContainerItemInfo = C_Container and _G.C_Container.GetContainerItemInfo or _G.GetContainerItemInfo
 local GetContainerNumFreeSlots = C_Container and _G.C_Container.GetContainerNumFreeSlots or _G.GetContainerNumFreeSlots
@@ -47,13 +40,9 @@ local GetContainerNumSlots = C_Container and _G.C_Container.GetContainerNumSlots
 local geterrorhandler = _G.geterrorhandler
 local GetInventoryItemTexture = _G.GetInventoryItemTexture
 local GetItemInfo = _G.GetItemInfo
-local GetNumBankSlots = _G.GetNumBankSlots
 local ipairs = _G.ipairs
 local IsInventoryItemLocked = _G.IsInventoryItemLocked
 local next = _G.next
-local NUM_REAGENTBAG_SLOTS = _G.NUM_REAGENTBAG_SLOTS
-local NUM_TOTAL_EQUIPPED_BAG_SLOTS = _G.NUM_TOTAL_EQUIPPED_BAG_SLOTS
-local NUM_BANKGENERIC_SLOTS = _G.NUM_BANKGENERIC_SLOTS
 local pairs = _G.pairs
 local pcall = _G.pcall
 local PickupBagFromSlot = _G.PickupBagFromSlot
@@ -64,8 +53,6 @@ local select = _G.select
 local SetItemButtonDesaturated = _G.SetItemButtonDesaturated
 local SetItemButtonTexture = _G.SetItemButtonTexture
 local SetItemButtonTextureVertexColor = _G.SetItemButtonTextureVertexColor
-local StaticPopup_Show = _G.StaticPopup_Show
-local strjoin = _G.strjoin
 local tinsert = _G.tinsert
 local tsort = _G.table.sort
 local unpack = _G.unpack
@@ -181,13 +168,6 @@ do
 
 	swapFrame:SetScript('OnEvent', function(self, event, bagOrSlot)
 		addon:Debug(event, bagOrSlot)
-		if event == 'PLAYERBANKSLOTS_CHANGED' then
-			if bagOrSlot > 0 and bagOrSlot <= NUM_BANKGENERIC_SLOTS then
-				bagOrSlot = -1
-			else
-				return
-			end
-		end
 		locked[bagOrSlot] = nil
 		if not next(locked) then
 			self:Process()
@@ -197,7 +177,7 @@ do
 	function EmptyBag(bag)
 		ClearCursor()
 		wipe(otherBags)
-		local bags = BAG_IDS[BAG_IDS.BANK[bag] and "BANK_ONLY" or "BAGS"]
+		local bags = BAG_IDS.BAGS
 		for otherBag in pairs(bags) do
 			if otherBag ~= bag then
 				tinsert(otherBags, otherBag)
@@ -207,7 +187,6 @@ do
 			tsort(otherBags)
 			currentBag, currentSlot, numSlots = bag, 0, GetContainerNumSlots(bag)
 			addon:SetGlobalLock(true)
-			swapFrame:RegisterEvent('PLAYERBANKSLOTS_CHANGED')
 			swapFrame:RegisterEvent('BAG_UPDATE')
 			swapFrame:Process()
 		end
@@ -348,68 +327,6 @@ function bagButtonProto:ITEM_LOCK_CHANGED(event, invSlot, containerSlot)
 end
 
 --------------------------------------------------------------------------------
--- Bank bag buttons
---------------------------------------------------------------------------------
-
-local bankButtonClass, bankButtonProto = addon:NewClass("BankSlotButton", "BagSlotButton")
-
-function bankButtonProto:OnClick(button)
-	if self.toPurchase then
-		PlaySound(SOUNDKIT.IG_MAINMENU_OPTION)
-		StaticPopup_Show("CONFIRM_BUY_BANK_SLOT")
-	else
-		return bagButtonProto.OnClick(self, button)
-	end
-end
-
-function bankButtonProto:UpdateStatus()
-	local numSlots = GetNumBankSlots()
-	local bankSlot
-	if addon.isRetail then
-		bankSlot = self.bag - NUM_TOTAL_EQUIPPED_BAG_SLOTS
-	else 
-		bankSlot = self.bag - NUM_BAG_SLOTS
-	end
-	self.toPurchase = nil
-	if bankSlot <= numSlots then
-		SetItemButtonTextureVertexColor(self, 1, 1, 1)
-		self.tooltipText = BANK_BAG
-	else
-		SetItemButtonTextureVertexColor(self, 1, 0.1, 0.1)
-		local cost = GetBankSlotCost(bankSlot)
-		if bankSlot == numSlots + 1 then
-			BankFrame.nextSlotCost = cost
-			self.tooltipText = strjoin("",
-				BANK_BAG_PURCHASE, "\n",
-				COSTS_LABEL, " ", GetCoinTextureString(cost), "\n",
-				L["Click to purchase"]
-			)
-			self.toPurchase = true
-		else
-			self.tooltipText = strjoin("", BANK_BAG_PURCHASE, "\n", COSTS_LABEL, " ", GetCoinTextureString(cost))
-		end
-	end
-end
-
-function bankButtonProto:Update()
-	bagButtonProto.Update(self)
-	self:UpdateStatus()
-end
-
-function bankButtonProto:PLAYERBANKSLOTS_CHANGED(event, bankSlot)
-	if bankSlot - NUM_BANKGENERIC_SLOTS == self.bag - NUM_BAG_SLOTS then
-		self:Update()
-	end
-end
-
-function bankButtonProto:OnShow()
-	self:RegisterEvent("PLAYERBANKSLOTS_CHANGED")
-	self:RegisterEvent("PLAYERBANKBAGSLOTS_CHANGED", "UpdateStatus")
-	self:RegisterEvent("PLAYER_MONEY", "UpdateStatus")
-	bagButtonProto.OnShow(self)
-end
-
---------------------------------------------------------------------------------
 -- Backpack bag panel scripts
 --------------------------------------------------------------------------------
 
@@ -445,12 +362,12 @@ end
 -- Panel creation
 --------------------------------------------------------------------------------
 
-function addon:CreateBagSlotPanel(container, name, bags, isBank)
+function addon:CreateBagSlotPanel(container, name, bags)
 	local self = CreateFrame("Frame", container:GetName().."Bags", container, "BackdropTemplate")
 	self:SetPoint("BOTTOMLEFT", container, "TOPLEFT", 0, 4)
 
-	self.openSound = isBank and SOUNDKIT.IG_MAINMENU_OPEN or SOUNDKIT.IG_BACKPACK_OPEN
-	self.closeSound = isBank and SOUNDKIT.IG_MAINMENU_CLOSE or SOUNDKIT.IG_BACKPACK_CLOSE
+	self.openSound = SOUNDKIT.IG_BACKPACK_OPEN
+	self.closeSound = SOUNDKIT.IG_BACKPACK_CLOSE
 	self:SetScript('OnShow', Panel_OnShow)
 	self:SetScript('OnHide', Panel_OnHide)
 
@@ -463,12 +380,11 @@ function addon:CreateBagSlotPanel(container, name, bags, isBank)
 
 	tsort(bags)
 	self.buttons = {}
-	local buttonClass = isBank and bankButtonClass or bagButtonClass
 	local x = BAG_INSET
 	local height = 0
 	for i, bag in ipairs(bags) do
-		if bag ~= BACKPACK_CONTAINER and bag ~= BANK_CONTAINER and bag ~= REAGENTBANK_CONTAINER and bag ~= bag ~= REAGENTBAG_CONTAINER then
-			local button = buttonClass:Create(bag)
+		if bag ~= BACKPACK_CONTAINER and bag ~= REAGENTBAG_CONTAINER then
+			local button = bagButtonClass:Create(bag)
 			button:SetParent(self)
 			button:SetPoint("TOPLEFT", x, -TOP_PADDING)
 			button:Show()
@@ -477,12 +393,12 @@ function addon:CreateBagSlotPanel(container, name, bags, isBank)
 		elseif bag == REAGENTBAG_CONTAINER then
 			local titleReagent = self:CreateFontString(nil, "OVERLAY")
 			self.TitleReagent = titleReagent
-			titleReagent:SetFontObject(addon.font.bank.bagFont)
+			titleReagent:SetFontObject(addon.fonts.backpack.bagFont)
 			titleReagent:SetText(L["Reagent"])
 			titleReagent:SetJustifyH("RIGHT")
 			titleReagent:SetPoint("TOPRIGHT", -BAG_INSET, -BAG_INSET)
 
-			local button = buttonClass:Create(bag)
+			local button = bagButtonClass:Create(bag)
 			button:SetParent(self)
 			button:SetPoint("TOPLEFT", x + ITEM_SIZE, -TOP_PADDING)
 			button:Show()

@@ -25,8 +25,6 @@ function addon:SetupDefaultFilters()
 	-- Globals: GetEquipmentSetLocations
 	--<GLOBALS
 	local _G = _G
-	local BANK_CONTAINER = _G.BANK_CONTAINER or ( Enum.BagIndex and Enum.BagIndex.Bank ) or -1
-	local BANK_CONTAINER_INVENTORY_OFFSET = _G.BANK_CONTAINER_INVENTORY_OFFSET
 	local EquipmentManager_UnpackLocation = _G.EquipmentManager_UnpackLocation
 	local format = _G.format
 	local GetContainerItemQuestInfo = C_Container and _G.C_Container.GetContainerItemQuestInfo or _G.GetContainerItemQuestInfo
@@ -115,33 +113,6 @@ function addon:SetupDefaultFilters()
 				self:Debug('Updating slots')
 				wipe(self.slots)
 				local missing = false
-				--for _, equipmentSetID in pairs(C_EquipmentSet.GetEquipmentSetIDs()) do
-				--	local name = C_EquipmentSet.GetEquipmentSetInfo(equipmentSetID).name
-				--	local itemIDs = C_EquipmentSet.GetItemIDs(equipmentSetID)
-				--	local locations = C_EquipmentSet.GetItemLocations(equipmentSetID)
-				--	if itemIDs and locations then
-				--		for invId, location in pairs(locations) do
-				--			if location ~= 0 and location ~= 1 and itemIDs[invId] ~= 0 then
-				--				local player, bank, bags, voidstorage, slot, container
-				--				local slotId
-				--				player, bank, bags, voidstorage, slot, container = EquipmentManager_UnpackLocation(location)
---
---				--				if bags and slot and container then
---				--					slotId = GetSlotId(container, slot)
---				--				elseif bank and slot then
---				--					slotId = GetSlotId(BANK_CONTAINER, slot - BANK_CONTAINER_INVENTORY_OFFSET)
---				--				elseif not (player or voidstorage) or not slot then
---				--					missing = true
---				--				end
---				--				if slotId and not self.slots[slotId] then
---				--					self.slots[slotId] = name
---				--				end
---				--			end
---				--		end
---				--	else
---				--		missing = true
---				--	end
-				--end
 				self.dirty = not missing
 			end
 

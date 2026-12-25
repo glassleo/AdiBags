@@ -28,7 +28,6 @@ local assert = _G.assert
 local BACKPACK_CONTAINER = _G.BACKPACK_CONTAINER or ( Enum.BagIndex and Enum.BagIndex.Backpack ) or 0
 local REAGENTBAG_CONTAINER = ( Enum.BagIndex and Enum.BagIndex.REAGENTBAG_CONTAINER ) or 5
 local band = _G.bit.band
-local BANK_CONTAINER = _G.BANK_CONTAINER or ( Enum.BagIndex and Enum.BagIndex.Bank ) or -1
 local ceil = _G.ceil
 local CreateFrame = _G.CreateFrame
 local format = _G.format
@@ -46,9 +45,6 @@ local ipairs = _G.ipairs
 local max = _G.max
 local min = _G.min
 local next = _G.next
-local NUM_BAG_SLOTS = _G.NUM_BAG_SLOTS
-local NUM_REAGENTBAG_SLOTS = _G.NUM_REAGENTBAG_SLOTS
-local NUM_TOTAL_EQUIPPED_BAG_SLOTS = _G.NUM_TOTAL_EQUIPPED_BAG_SLOTS
 local pairs = _G.pairs
 local PlaySound = _G.PlaySound
 local select = _G.select
@@ -98,14 +94,14 @@ local SimpleLayeredRegion = addon:GetClass("SimpleLayeredRegion")
 
 local bagSlots = {}
 
-function containerProto:OnCreate(name, isBank, bagObject)
+function containerProto:OnCreate(name, bagObject)
 	self:SetParent(UIParent)
 	containerParentProto.OnCreate(self)
 	Mixin(self, BackdropTemplateMixin)
 
 	--self:EnableMouse(true)
 	self:SetFrameStrata("HIGH")
-	local frameLevel = 2 + (isBank and 5 or 0)
+	local frameLevel = 2
 	self:SetFrameLevel(frameLevel - 2)
 
 	self:SetScript('OnShow', self.OnShow)
@@ -113,8 +109,6 @@ function containerProto:OnCreate(name, isBank, bagObject)
 
 	self.name = name
 	self.bagObject = bagObject
-	self.isBank = isBank
-	self.isReagentBank = false
 	self.firstLoad = true
 
 	self.buttons = {}
@@ -129,13 +123,11 @@ function containerProto:OnCreate(name, isBank, bagObject)
 
 	self.itemGUIDtoItem = {}
 
-	local ids
-	for bagId in pairs(BAG_IDS[isBank and "BANK" or "BAGS"]) do
+	for bagId in pairs(BAG_IDS.BAGS) do
 		self.content[bagId] = { size = 0 }
 		tinsert(bagSlots, bagId)
 		if not addon.itemParentFrames[bagId] then
 			local f = CreateFrame("Frame", addonName..'ItemContainer'..bagId, self)
-			f.isBank = isBank
 			f:SetID(bagId)
 			addon.itemParentFrames[bagId] = f
 		end
@@ -172,19 +164,14 @@ function containerProto:OnCreate(name, isBank, bagObject)
 	self:AddWidget(bottomRightRegion)
 	bottomRightRegion:SetFrameLevel(frameLevel)
 
-	local bagSlotPanel = addon:CreateBagSlotPanel(self, name, bagSlots, isBank)
+	local bagSlotPanel = addon:CreateBagSlotPanel(self, name, bagSlots)
 	bagSlotPanel:Hide()
 	self.BagSlotPanel = bagSlotPanel
 	wipe(bagSlots)
 
 	local bagSlotButton = CreateFrame("CheckButton", nil, self)
-	if isBank then
-		bagSlotButton:SetNormalTexture("Interface/AddOns/AdiBags/textures/Bank")
-		bagSlotButton:SetCheckedTexture("Interface/AddOns/AdiBags/textures/BankChecked")
-	else
-		bagSlotButton:SetNormalTexture("Interface/AddOns/AdiBags/textures/Bag")
-		bagSlotButton:SetCheckedTexture("Interface/AddOns/AdiBags/textures/BagChecked")
-	end
+	bagSlotButton:SetNormalTexture("Interface/AddOns/AdiBags/textures/Bag")
+	bagSlotButton:SetCheckedTexture("Interface/AddOns/AdiBags/textures/BagChecked")
 	bagSlotButton:GetCheckedTexture():SetBlendMode("ADD")
 	bagSlotButton:SetScript('OnClick', BagSlotButton_OnClick)
 	bagSlotButton.panel = bagSlotPanel
@@ -217,12 +204,6 @@ function containerProto:OnCreate(name, isBank, bagObject)
 	anchor:SetFrameLevel(self:GetFrameLevel() + 10)
 	self.Anchor = anchor
 
-	if addon.isRetail then
-		if self.isBank then
-			self:CreateReagentTabButton()
-		end
-	end
-
 	local toSortSection = addon:AcquireSection(self, L["Recent Items"], self.name)
 	toSortSection:SetPoint("TOPLEFT", BAG_INSET, -addon.TOP_PADDING)
 	toSortSection:Show()
@@ -240,7 +221,7 @@ function containerProto:OnCreate(name, isBank, bagObject)
 	toSortSection.Header:SetScript("OnClick", function() self:FullUpdate() end)
 	local content
 	if addon.db.profile.gridLayout then
-		content = addon:CreateGridFrame((isBank and "Bank" or "Backpack"), self)
+		content = addon:CreateGridFrame(name, self)
 		self:CreateLockButton()
 	else
 		content = CreateFrame("Frame", nil, self)
@@ -272,20 +253,10 @@ function containerProto:OnCreate(name, isBank, bagObject)
 		LibStub('ABEvent-1.0').RegisterEvent(name, 'EQUIPMENT_SWAP_FINISHED', ForceFullLayout)
 
 		-- Force full layout on sort
-		if isBank then
-			if C_Container then
-				hooksecurefunc(C_Container, 'SortBankBags', ForceFullLayout)
-				hooksecurefunc(C_Container, 'SortReagentBankBags', ForceFullLayout)
-			else
-				hooksecurefunc('SortBankBags', ForceFullLayout)
-				hooksecurefunc('SortReagentBankBags', ForceFullLayout)
-			end
+		if C_Container then
+			hooksecurefunc(C_Container,'SortBags', ForceFullLayout)
 		else
-			if C_Container then
-				hooksecurefunc(C_Container,'SortBags', ForceFullLayout)
-			else
-				hooksecurefunc('SortBags', ForceFullLayout)
-			end
+			hooksecurefunc('SortBags', ForceFullLayout)
 		end
 	end
 end
@@ -341,29 +312,6 @@ end
 	return button
 end
 
-function containerProto:CreateDepositButton()
-	local button = self:CreateModuleAutoButton(
-		"D",
-		0,
-		REAGENTBANK_DEPOSIT,
-		L["auto-deposit"],
-		"autoDeposit",
-		function()
-			DepositReagentBank()
-			for bag in pairs(self:GetBagIds()) do
-				self:UpdateContent(bag)
-			end
-		end,
-		L["You can block auto-deposit ponctually by pressing a modified key while talking to the banker."]
-	)
-
-	if not IsReagentBankUnlocked() then
-		button:Hide()
-		button:SetScript('OnEvent', button.Show)
-		button:RegisterEvent('REAGENTBANK_PURCHASED')
-	end
-end
-
 function containerProto:CreateCloseButton()
 	return self:CreateModuleButton(
 		"X",
@@ -381,7 +329,7 @@ function containerProto:CreateSortButton()
 		10,
 		function()
 			addon:CloseAllBags()
-			self.bagObject:Sort(self.isReagentBank)
+			self.bagObject:Sort()
 			self.forceLayout = true
 		end,
 		L["(Blizzard's) Sort items"]
@@ -399,53 +347,12 @@ function containerProto:CreateLockButton()
 	)
 end
 
-function containerProto:CreateReagentTabButton()
-	local button
-	button = self:CreateModuleButton(
-		"transmog-icon-revert",
-		0,
-		function()
-			if not IsReagentBankUnlocked() then
-				PlaySound(SOUNDKIT.IG_MAINMENU_OPTION)
-				return StaticPopup_Show("CONFIRM_BUY_REAGENTBANK_TAB")
-			end
-			self:ShowReagentTab(not self.isReagentBank)
-		end,
-		function(_, tooltip)
-			if not IsReagentBankUnlocked() then
-				tooltip:AddLine(BANKSLOTPURCHASE, 1, 1, 1)
-				tooltip:AddLine(REAGENTBANK_PURCHASE_TEXT)
-				SetTooltipMoney(tooltip, GetReagentBankCost(), nil, COSTS_LABEL)
-				return
-			end
-			tooltip:AddLine(
-				format(
-					L['Click to swap between %s and %s.'],
-					REAGENT_BANK:lower(),
-					L["Bank"]:lower()
-				)
-			)
-		end
-	)
-end
-
 --------------------------------------------------------------------------------
 -- Scripts & event handlers
 --------------------------------------------------------------------------------
 
 function containerProto:GetBagIds()
-	if addon.isRetail then
-		return BAG_IDS[
-			self.isReagentBank and "REAGENTBANK_ONLY" or
-			self.isBank and "BANK_ONLY" or
-			"BAGS"
-		]
-	else
-		return BAG_IDS[
-			self.isBank and "BANK" or
-			"BAGS"
-		]
-	end
+	return BAG_IDS.BAGS
 end
 
 function containerProto:BagsUpdated(event, bagIds)
@@ -471,7 +378,7 @@ end
 
 function containerProto:OnShow()
 	self:Debug('OnShow')
-	PlaySound(self.isBank and SOUNDKIT.IG_MAINMENU_OPEN or SOUNDKIT.IG_BACKPACK_OPEN)
+	PlaySound(SOUNDKIT.IG_BACKPACK_OPEN)
 	self:RegisterEvent('EQUIPMENT_SWAP_PENDING', "PauseUpdates")
 	self:RegisterEvent('EQUIPMENT_SWAP_FINISHED', "ResumeUpdates")
 	self:RegisterEvent('AUCTION_MULTISELL_START', "PauseUpdates")
@@ -482,11 +389,8 @@ function containerProto:OnShow()
 end
 
 function containerProto:OnHide()
-	if self.isReagentBank then
-		self:ShowReagentTab(false)
-	end
 	containerParentProto.OnHide(self)
-	PlaySound(self.isBank and SOUNDKIT.IG_MAINMENU_CLOSE or SOUNDKIT.IG_BACKPACK_CLOSE)
+	PlaySound(SOUNDKIT.IG_BACKPACK_CLOSE)
 	self:PauseUpdates()
 	self:UnregisterAllEvents()
 	self:UnregisterAllMessages()
@@ -513,35 +417,6 @@ function containerProto:RefreshContents()
 		self:UpdateContent(bag)
 	end
 	self:UpdateButtons()
-end
-
-function containerProto:ShowReagentTab(show)
-	self:Debug('ShowReagentTab', show)
-
-	self.Title:SetText(show and REAGENT_BANK or L["Bank"])
-	self.BagSlotButton:SetEnabled(not show)
-	if show and self.BagSlotPanel:IsShown() then
-		self.BagSlotPanel:Hide()
-		self.BagSlotButton:SetChecked(false)
-	end
-	BankFrame.selectedTab = show and 2 or 1
-
-	local previousBags = self:GetBagIds()
-	self.isReagentBank = show
-
-	if self.isReagentBank then
-		self.Title:SetFontObject(addon.fonts.reagentBank.bagFont)
-	else
-		self.Title:SetFontObject(addon.fonts[string.lower(self.name)].bagFont)
-	end
-
-	for bag in pairs(previousBags) do
-		self:UpdateContent(bag)
-	end
-	self.forceLayout = true
-	self:RefreshContents()
-	self:UpdateSkin()
-	self:UpdateSectionFonts()
 end
 
 function containerProto:UpdateSectionFonts()
@@ -660,7 +535,7 @@ end
 --------------------------------------------------------------------------------
 
 function containerProto:UpdateSkin()
-	local backdrop, r, g, b, a = addon:GetContainerSkin(self.name, self.isReagentBank)
+	local backdrop, r, g, b, a = addon:GetContainerSkin(self.name)
 	self:SetBackdrop(backdrop)
 	self:ApplyBackdrop()
 	self:SetBackdropColor(r, g, b, a)
@@ -708,7 +583,6 @@ function containerProto:UpdateContent(bag)
 					slotId = GetSlotId(bag, slot),
 					bagFamily = bagFamily,
 					count = 0,
-					isBank = self.isBank,
 				}
 				content[slot] = slotData
 			end
@@ -814,20 +688,10 @@ local function FilterByBag(slotData)
 	local name
 	if bag == BACKPACK_CONTAINER then
 		name = L['Backpack']
-	elseif bag == BANK_CONTAINER then
-		name = L['Bank']
-	elseif bag == REAGENTBANK_CONTAINER then
-		name = REAGENT_BANK
-	elseif bag <= NUM_BAG_SLOTS then
-		name = format(L["Bag #%d"], bag)
-	elseif addon.isRetail then
-		if bag == REAGENTBAG_CONTAINER then
-			name = format(L["Reagent Bag"])
-		else
-			name = format(L["Bank bag #%d"], bag - NUM_BAG_SLOTS)
-		end
+	elseif bag == REAGENTBAG_CONTAINER then
+		name = L["Reagent Bag"]
 	else
-		name = format(L["Bank bag #%d"], bag - NUM_BAG_SLOTS)
+		name = format(L["Bag #%d"], bag)
 	end
 	if slotData.link then
 		local shouldStack, stackHint = addon:ShouldStack(slotData)

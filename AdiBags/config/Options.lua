@@ -360,7 +360,7 @@ local function GetOptions()
 						args = {
 							autoOpen = {
 								name = L["Open"],
-								desc = L["Automatically open the bags at merchant's, bank, ..."],
+								desc = L["Automatically open bags at merchants, mailboxes, ..."],
 								type = 'toggle',
 								order = 95,
 							},
@@ -442,14 +442,6 @@ local function GetOptions()
 										step = 1,
 										arg = { "columnWidth", "Backpack" },
 									},
-									Bank = {
-										name = L['Bank'],
-										type = 'range',
-										min = 4,
-										max = 20,
-										step = 1,
-										arg = { "columnWidth", "Bank" },
-									},
 								},
 							},
 						},
@@ -527,8 +519,6 @@ local function GetOptions()
 						}
 					},
 					backpack = CreateBagOptions("Backpack", "backpack"),
-					bank = CreateBagOptions("Bank", "bank"),
-					reagentBank = CreateBagOptions("Reagent Bank", "reagentBank"),
 				}
 			},
 			items = {
@@ -642,8 +632,8 @@ local function GetOptions()
 								end
 							},
 							notWhenTrading = {
-								name = L["At mechants', bank, auction house, ..."],
-								desc = L["Change stacking at merchants', auction house, bank, mailboxes or when trading."],
+								name = L["At merchants, auction houses, ..."],
+								desc = L["Change stacking at merchants, auction houses, mailboxes or when trading."],
 								order = 40,
 								width = 'double',
 								type = 'select',
