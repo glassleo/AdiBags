@@ -39,7 +39,7 @@ local GetContainerItemLink = C_Container and _G.C_Container.GetContainerItemLink
 local GetContainerNumFreeSlots = C_Container and _G.C_Container.GetContainerNumFreeSlots or _G.GetContainerNumFreeSlots
 local GetContainerNumSlots = C_Container and _G.C_Container.GetContainerNumSlots or _G.GetContainerNumSlots
 local GetCursorInfo = _G.GetCursorInfo
-local GetItemInfo = _G.GetItemInfo
+local GetItemInfo = _G.C_Item.GetItemInfo
 local GetItemGUID = _G.C_Item.GetItemGUID
 local GetMerchantItemLink = _G.GetMerchantItemLink
 local ipairs = _G.ipairs
@@ -179,11 +179,11 @@ function containerProto:OnCreate(name, isBank, bagObject)
 
 	local bagSlotButton = CreateFrame("CheckButton", nil, self)
 	if isBank then
-		bagSlotButton:SetNormalTexture("Interface/AddOns/Media_Newsom/Textures/Bank")
-		bagSlotButton:SetCheckedTexture("Interface/AddOns/Media_Newsom/Textures/BankChecked")
+		bagSlotButton:SetNormalTexture("Interface/AddOns/AdiBags/textures/Bank")
+		bagSlotButton:SetCheckedTexture("Interface/AddOns/AdiBags/textures/BankChecked")
 	else
-		bagSlotButton:SetNormalTexture("Interface/AddOns/Media_Newsom/Textures/Bag")
-		bagSlotButton:SetCheckedTexture("Interface/AddOns/Media_Newsom/Textures/BagChecked")
+		bagSlotButton:SetNormalTexture("Interface/AddOns/AdiBags/textures/Bag")
+		bagSlotButton:SetCheckedTexture("Interface/AddOns/AdiBags/textures/BagChecked")
 	end
 	bagSlotButton:GetCheckedTexture():SetBlendMode("ADD")
 	bagSlotButton:SetScript('OnClick', BagSlotButton_OnClick)
@@ -722,7 +722,9 @@ function containerProto:UpdateContent(bag)
 				-- Correctly catch battlepets and store their name.
 				if string.match(link, "|Hbattlepet:") then
 					local _, speciesID = strsplit(":", link)
-					name = C_PetJournal.GetPetInfoBySpeciesID(speciesID)
+					--local info = C_PetJournal.GetPetInfoBySpeciesID(speciesID)
+					--name = info and info.speciesName or "Pet Cage"
+					name = speciesID
 				end
 				count = addon:GetContainerItemStackCount(bag, slot) or 0
 			else
@@ -835,7 +837,7 @@ local function FilterByBag(slotData)
 	end
 end
 
-local MISCELLANEOUS = GetItemClassInfo(_G.Enum.ItemClass.Miscellaneous)
+local MISCELLANEOUS = C_Item.GetItemClassInfo(_G.Enum.ItemClass.Miscellaneous)
 local FREE_SPACE = L["Free space"]
 -- TODO(lobato): Label the Reagent freespace.
 local FREE_SPACE_REAGENT = L["Reagent Free space"]

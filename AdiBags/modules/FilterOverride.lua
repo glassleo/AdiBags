@@ -28,7 +28,7 @@ local CLOSE = _G.CLOSE
 local ClearCursor = _G.ClearCursor
 local CreateFrame = _G.CreateFrame
 local GetCursorInfo = _G.GetCursorInfo
-local GetItemInfo = _G.GetItemInfo
+local GetItemInfo = _G.C_Item.GetItemInfo
 local IsAltKeyDown = _G.IsAltKeyDown
 local ToggleDropDownMenu = _G.ToggleDropDownMenu
 local UIDropDownMenu_AddButton = _G.UIDropDownMenu_AddButton
@@ -54,7 +54,7 @@ local wipe = _G.wipe
 local BuildSectionKey = addon.BuildSectionKey
 local SplitSectionKey = addon.SplitSectionKey
 
-local JUNK, FREE_SPACE, REAGENT_FREE_SPACE = GetItemSubClassInfo(_G.Enum.ItemClass.Miscellaneous, 0), L["Free space"], L["Reagent Free space"]
+local JUNK, FREE_SPACE, REAGENT_FREE_SPACE = C_Item.GetItemSubClassInfo(_G.Enum.ItemClass.Miscellaneous, 0), L["Free space"], L["Reagent Free space"]
 local JUNK_KEY, FREE_SPACE_KEY, REAGENT_FREE_SPACE_KEY = BuildSectionKey(JUNK, JUNK), BuildSectionKey(FREE_SPACE, FREE_SPACE), BuildSectionKey(REAGENT_FREE_SPACE, REAGENT_FREE_SPACE)
 
 local mod = addon:RegisterFilter("FilterOverride", 95, "ABEvent-1.0")

@@ -33,9 +33,9 @@ local format = _G.format
 local GetCVarBool = _G.GetCVarBool
 local geterrorhandler = _G.geterrorhandler
 local InterfaceOptions_AddCategory = _G.InterfaceOptions_AddCategory
-local LoadAddOn = _G.LoadAddOn
+local LoadAddOn = C_AddOns.LoadAddOn
 local next = _G.next
-local NUM_BANKGENERIC_SLOTS = _G.NUM_BANKGENERIC_SLOTS
+local NUM_BANKGENERIC_SLOTS = 0
 local pairs = _G.pairs
 local pcall = _G.pcall
 local print = _G.print
@@ -79,7 +79,7 @@ end
 
 addon:SetDefaultModuleState(false)
 
-local bagKeys = {"backpack", "bank", "reagentBank"}
+local bagKeys = {"backpack"}
 function addon:OnInitialize()
 	-- Create the default font settings for each bag type.
 	for _, name in ipairs(bagKeys) do
@@ -143,10 +143,6 @@ function addon:OnEnable()
 
 	self:RegisterEvent('BAG_UPDATE')
 	self:RegisterEvent('BAG_UPDATE_DELAYED')
-	self:RegisterBucketEvent('PLAYERBANKSLOTS_CHANGED', 0.01, 'BankUpdated')
-	if addon.isRetail then
-		self:RegisterBucketEvent('PLAYERREAGENTBANKSLOTS_CHANGED', 0.01, 'ReagentBankUpdated')
-	end
 
 	self:RegisterEvent('PLAYER_LEAVING_WORLD', 'Disable')
 
@@ -303,25 +299,25 @@ end
 
 do
 	-- Create the Blizzard addon option frame
-	local panel = CreateFrame("Frame", addonName.."BlizzOptions")
-	panel.name = addonName
-	InterfaceOptions_AddCategory(panel)
+	--local panel = CreateFrame("Frame", addonName.."BlizzOptions")
+	--panel.name = addonName
+	--InterfaceOptions_AddCategory(panel)
 
-	local fs = panel:CreateFontString(nil, "OVERLAY", "GameFontNormalLarge")
-	fs:SetPoint("TOPLEFT", 10, -15)
-	fs:SetPoint("BOTTOMRIGHT", panel, "TOPRIGHT", 10, -45)
-	fs:SetJustifyH("LEFT")
-	fs:SetJustifyV("TOP")
-	fs:SetText(addonName)
+	--local fs = panel:CreateFontString(nil, "OVERLAY", "GameFontNormalLarge")
+	--fs:SetPoint("TOPLEFT", 10, -15)
+	--fs:SetPoint("BOTTOMRIGHT", panel, "TOPRIGHT", 10, -45)
+	--fs:SetJustifyH("LEFT")
+	--fs:SetJustifyV("TOP")
+	--fs:SetText(addonName)
 
-	local button = CreateFrame("Button", nil, panel, "UIPanelButtonTemplate")
-	button:SetText(L['Configure'])
-	button:SetWidth(128)
-	button:SetPoint("TOPLEFT", 10, -48)
-	button:SetScript('OnClick', function()
-		while CloseWindows() do end
-		return addon:OpenOptions()
-	end)
+	--local button = CreateFrame("Button", nil, panel, "UIPanelButtonTemplate")
+	--button:SetText(L['Configure'])
+	--button:SetWidth(128)
+	--button:SetPoint("TOPLEFT", 10, -48)
+	--button:SetScript('OnClick', function()
+	--	while CloseWindows() do end
+	--	return addon:OpenOptions()
+	--end)
 
 end
 
@@ -345,9 +341,6 @@ addon:SetDefaultModulePrototype(moduleProto)
 local updatedBags = {}
 local updatedBank = { [BANK_CONTAINER] = true }
 local updatedReagentBank = {}
-if addon.isRetail then
-	updatedReagentBank = { [REAGENTBANK_CONTAINER] = true }
-end
 
 function addon:BAG_UPDATE(event, bag)
 	updatedBags[bag] = true

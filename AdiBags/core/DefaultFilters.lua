@@ -41,16 +41,16 @@ function addon:SetupDefaultFilters()
 	local L = addon.L
 
 	-- Make some strings local to speed things
-	local CONSUMABLE = GetItemClassInfo(_G.Enum.ItemClass.Consumable)
-	local GEM = GetItemClassInfo(_G.Enum.ItemClass.Gem)
-	local GLYPH = GetItemClassInfo(_G.Enum.ItemClass.Glyph)
-	local JUNK = GetItemSubClassInfo(_G.Enum.ItemClass.Miscellaneous, 0)
-	local MISCELLANEOUS = GetItemClassInfo(_G.Enum.ItemClass.Miscellaneous)
-	local QUEST = GetItemClassInfo(_G.Enum.ItemClass.Questitem)
-	local RECIPE = GetItemClassInfo(_G.Enum.ItemClass.Recipe)
-	local TRADE_GOODS = GetItemClassInfo(_G.Enum.ItemClass.Tradegoods)
-	local WEAPON = GetItemClassInfo(_G.Enum.ItemClass.Weapon)
-	local ARMOR = GetItemClassInfo(_G.Enum.ItemClass.Armor)
+	local CONSUMABLE = C_Item.GetItemClassInfo(_G.Enum.ItemClass.Consumable)
+	local GEM = C_Item.GetItemClassInfo(_G.Enum.ItemClass.Gem)
+	local GLYPH = C_Item.GetItemClassInfo(_G.Enum.ItemClass.Glyph)
+	local JUNK = C_Item.GetItemSubClassInfo(_G.Enum.ItemClass.Miscellaneous, 0)
+	local MISCELLANEOUS = C_Item.GetItemClassInfo(_G.Enum.ItemClass.Miscellaneous)
+	local QUEST = C_Item.GetItemClassInfo(_G.Enum.ItemClass.Questitem)
+	local RECIPE = C_Item.GetItemClassInfo(_G.Enum.ItemClass.Recipe)
+	local TRADE_GOODS = C_Item.GetItemClassInfo(_G.Enum.ItemClass.Tradegoods)
+	local WEAPON = C_Item.GetItemClassInfo(_G.Enum.ItemClass.Weapon)
+	local ARMOR = C_Item.GetItemClassInfo(_G.Enum.ItemClass.Armor)
 	local JEWELRY = L['Jewelry']
 	local EQUIPMENT = L['Equipment']
 	local AMMUNITION = L['Ammunition']
@@ -115,36 +115,33 @@ function addon:SetupDefaultFilters()
 				self:Debug('Updating slots')
 				wipe(self.slots)
 				local missing = false
-				for _, equipmentSetID in pairs(GetEquipmentSetIDs()) do
-					local name = GetEquipmentSetInfo(equipmentSetID)
-					local itemIDs = GetItemIDs(equipmentSetID)
-					local locations = GetItemLocations(equipmentSetID)
-					if itemIDs and locations then
-						for invId, location in pairs(locations) do
-							if location ~= 0 and location ~= 1 and itemIDs[invId] ~= 0 then
-								local player, bank, bags, voidstorage, slot, container
-								local slotId
-								if addon.isWrath then
-									player, bank, bags, slot, container  = EquipmentManager_UnpackLocation(location)
-								else
-									player, bank, bags, voidstorage, slot, container  = EquipmentManager_UnpackLocation(location)
-								end
-								if bags and slot and container then
-									slotId = GetSlotId(container, slot)
-								elseif bank and slot then
-									slotId = GetSlotId(BANK_CONTAINER, slot - BANK_CONTAINER_INVENTORY_OFFSET)
-								elseif not (player or voidstorage) or not slot then
-									missing = true
-								end
-								if slotId and not self.slots[slotId] then
-									self.slots[slotId] = name
-								end
-							end
-						end
-					else
-						missing = true
-					end
-				end
+				--for _, equipmentSetID in pairs(C_EquipmentSet.GetEquipmentSetIDs()) do
+				--	local name = C_EquipmentSet.GetEquipmentSetInfo(equipmentSetID).name
+				--	local itemIDs = C_EquipmentSet.GetItemIDs(equipmentSetID)
+				--	local locations = C_EquipmentSet.GetItemLocations(equipmentSetID)
+				--	if itemIDs and locations then
+				--		for invId, location in pairs(locations) do
+				--			if location ~= 0 and location ~= 1 and itemIDs[invId] ~= 0 then
+				--				local player, bank, bags, voidstorage, slot, container
+				--				local slotId
+				--				player, bank, bags, voidstorage, slot, container = EquipmentManager_UnpackLocation(location)
+--
+--				--				if bags and slot and container then
+--				--					slotId = GetSlotId(container, slot)
+--				--				elseif bank and slot then
+--				--					slotId = GetSlotId(BANK_CONTAINER, slot - BANK_CONTAINER_INVENTORY_OFFSET)
+--				--				elseif not (player or voidstorage) or not slot then
+--				--					missing = true
+--				--				end
+--				--				if slotId and not self.slots[slotId] then
+--				--					self.slots[slotId] = name
+--				--				end
+--				--			end
+--				--		end
+--				--	else
+--				--		missing = true
+--				--	end
+				--end
 				self.dirty = not missing
 			end
 
@@ -258,7 +255,7 @@ function addon:SetupDefaultFilters()
 
 		local equipmentFilter = addon:RegisterFilter('Equipment', 60, function(self, slotData)
 			local equipSlot = slotData.equipSlot
-			if equipSlot and equipSlot ~= "" then
+			if equipSlot and equipSlot ~= "" and equipSlot ~= "INVTYPE_NON_EQUIP_IGNORE" then
 				local rule = self.db.profile.dispatchRule
 				local category
 				if rule == 'category' then

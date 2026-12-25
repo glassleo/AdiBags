@@ -33,8 +33,8 @@ local GetContainerItemInfo = C_Container and C_Container.GetContainerItemInfo or
 local GetContainerItemQuestInfo = C_Container and C_Container.GetContainerItemQuestInfo or GetContainerItemQuestInfo
 local GetContainerNumFreeSlots = C_Container and C_Container.GetContainerNumFreeSlots or GetContainerNumFreeSlots
 local geterrorhandler = _G.geterrorhandler
-local GetItemFamily = _G.GetItemFamily
-local GetItemInfo = _G.GetItemInfo
+local GetItemFamily = C_Item.GetItemFamily
+local GetItemInfo = C_Item.GetItemInfo
 local ITEM_QUALITY_POOR
 local ITEM_QUALITY_UNCOMMON
 
@@ -333,7 +333,7 @@ end
 -- Basic junk test
 --------------------------------------------------------------------------------
 
-local JUNK = GetItemSubClassInfo(Enum.ItemClass.Miscellaneous, 0)
+local JUNK = C_Item.GetItemSubClassInfo(Enum.ItemClass.Miscellaneous, 0)
 function addon:IsJunk(itemId)
 	local _, _, quality, _, _, class, subclass = GetItemInfo(itemId)
 	return quality == ITEM_QUALITY_POOR or (quality and quality < ITEM_QUALITY_UNCOMMON and (class == JUNK or subclass == JUNK))

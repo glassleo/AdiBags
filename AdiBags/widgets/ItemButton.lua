@@ -32,7 +32,7 @@ local GetContainerItemInfo = C_Container and _G.C_Container.GetContainerItemInfo
 local GetContainerItemLink = C_Container and _G.C_Container.GetContainerItemLink or _G.GetContainerItemLink
 local GetContainerItemQuestInfo = C_Container and _G.C_Container.GetContainerItemQuestInfo or _G.GetContainerItemQuestInfo
 local GetContainerNumFreeSlots = C_Container and _G.C_Container.GetContainerNumFreeSlots or _G.GetContainerNumFreeSlots
-local GetItemInfo = _G.GetItemInfo
+local GetItemInfo = _G.C_Item.GetItemInfo
 local GetItemQualityColor = _G.GetItemQualityColor
 local hooksecurefunc = _G.hooksecurefunc
 local IsBattlePayItem = C_Container and _G.C_Container.IsBattlePayItem or _G.IsBattlePayItem
@@ -89,8 +89,8 @@ function buttonProto:OnCreate()
 	end
 	self:RegisterForDrag("LeftButton")
 	self:RegisterForClicks("LeftButtonUp","RightButtonUp")
-	self:SetScript('OnShow', self.OnShow)
-	self:SetScript('OnHide', self.OnHide)
+	self:SetScript('OnShow', self.ShowEvent)
+	self:SetScript('OnHide', self.HideEvent)
 	self:SetWidth(ITEM_SIZE)
 	self:SetHeight(ITEM_SIZE)
 	self.EmptySlotTextureFile = addon.EMPTY_SLOT_FILE
@@ -98,6 +98,11 @@ function buttonProto:OnCreate()
 		self.NewItemTexture:Hide()
 	end
 	self.SplitStack = nil -- Remove the function set up by the template
+end
+
+function buttonProto:ENCHANT_SPELL_COMPLETED(...)
+	if not self:CanUpdate() then return end
+	self:FullUpdate()
 end
 
 function buttonProto:OnAcquire(container, bag, slot)
@@ -261,7 +266,7 @@ end
 -- Scripts & event handlers
 --------------------------------------------------------------------------------
 
-function buttonProto:OnShow()
+function buttonProto:ShowEvent()
 	self:RegisterEvent('BAG_UPDATE_COOLDOWN', 'UpdateCooldownCallback')
 	self:RegisterEvent('ITEM_LOCK_CHANGED', 'UpdateLock')
 	self:RegisterEvent('QUEST_ACCEPTED', 'UpdateBorder')
@@ -276,7 +281,7 @@ function buttonProto:OnShow()
 	self:FullUpdate()
 end
 
-function buttonProto:OnHide()
+function buttonProto:HideEvent()
 	self:UnregisterAllEvents()
 	self:UnregisterAllMessages()
 	if self.hasStackSplit and self.hasStackSplit == 1 then
@@ -474,6 +479,8 @@ function buttonProto:UpdateBorder(isolatedEvent)
 		addon:GetContainerItemQuestInfo(self.bag, self.slot)
 		texture, r, g, b, a, x1, x2, y1, y2, blendMode = GetBorder(quality, isQuestItem, questId, isQuestActive, settings)
 	end
+
+	--print(self.bag, self.slot, quality, texture, r, g, b, a)
 
 	local layer = (settings.questIndicator and (isQuestItem or questId)) and self.IconQuestTexture or self.IconBorder
 	if not texture then

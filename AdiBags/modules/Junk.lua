@@ -26,9 +26,8 @@ local L = addon.L
 local _G = _G
 local format = _G.format
 local GameTooltip = _G.GameTooltip
-local GetItemInfo = _G.GetItemInfo
+local GetItemInfo = _G.C_Item.GetItemInfo
 local hooksecurefunc = _G.hooksecurefunc
-local IsAddOnLoaded = _G.IsAddOnLoaded
 local ITEM_QUALITY_POOR
 local ITEM_QUALITY_UNCOMMON
 if addon.isRetail then
@@ -47,7 +46,7 @@ local UseContainerItem = C_Container and _G.C_Container.UseContainerItem or _G.U
 local wipe = _G.wipe
 --GLOBALS>
 
-local JUNK = GetItemSubClassInfo(_G.Enum.ItemClass.Miscellaneous, 0)
+local JUNK = C_Item.GetItemSubClassInfo(_G.Enum.ItemClass.Miscellaneous, 0)
 local JUNK_KEY = addon.BuildSectionKey(JUNK, JUNK)
 
 local mod = addon:RegisterFilter("Junk", 85, "ABEvent-1.0", "AceHook-3.0")
@@ -87,7 +86,7 @@ function mod:OnEnable()
 	addon.RegisterSectionHeaderScript(self, 'OnTooltipUpdate', 'OnTooltipUpdateSectionHeader')
 	addon.RegisterSectionHeaderScript(self, 'OnClick', 'OnClickSectionHeader')
 	if not self.hooked then
-		if IsAddOnLoaded('Scrap_Merchant') then
+		if C_AddOns.IsAddOnLoaded('Scrap_Merchant') then
 			self:ADDON_LOADED('OnEnable', 'Scrap_Merchant')
 		else
 			self:RegisterEvent('ADDON_LOADED')
@@ -200,7 +199,7 @@ function mod:OnClickSectionHeader(_, header, button)
 			end
 		end
 		if stacks == 0 then
-			print(format("|cfffee00%s %s: %s|r", addonName, JUNK, L['Nothing to sell.']))
+			print(L['Nothing to sell.'])
 		end
 	end
 end

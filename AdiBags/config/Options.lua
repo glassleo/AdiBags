@@ -241,8 +241,6 @@ local function CreateBagOptions(name, key)
 		name = L[name],
 		type = 'group',
 		args = {
-			bagFont = addon:CreateFontOptions(addon.fonts[key].bagFont, L["Bag title"], 5),
-			sectionFont = addon:CreateFontOptions(addon.fonts[key].sectionFont, L["Section header"], 6),
 			background = {
 				name = L['Background'],
 				type = 'select',
@@ -682,15 +680,6 @@ local function GetOptions()
 		},
 		plugins = {}
 	}
-	if addon.isRetail then
-		options["args"]["bags"]["args"]["automatically"]["args"]["autoDeposit"] = {
-			name = L["Deposit reagents"],
-			desc = L["Automtically deposit all reagents into the reagent bank when you talk to the banker."],
-			type = 'toggle',
-			order = 110,
-			disabled = function() return not IsReagentBankUnlocked() end,
-		}
-	end
 	hooksecurefunc(addon, "OnModuleCreated", OnModuleCreated)
 	for name, module in addon:IterateModules() do
 		OnModuleCreated(addon, module)
@@ -707,6 +696,10 @@ end
 --------------------------------------------------------------------------------
 
 LibStub('AceConfig-3.0'):RegisterOptionsTable(addonName, GetOptions)
+
+function AdiOpen()
+	AceConfigDialog:Open(addonName)
+end
 
 function addon:OpenOptions(...)
 	AceConfigDialog:SetDefaultSize(addonName, 800, 600)

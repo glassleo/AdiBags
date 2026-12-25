@@ -54,7 +54,7 @@ L["ENGINEERING_BAG_TAG"] = "Eg"
 L["KEYRING_TAG"] = "Ke"
 L["GEM_BAG_TAG"] = "Ge"
 L["MINING_BAG_TAG"] = "Mi"
-L["REAGENT_BAG_TAG"] = "     " .. CreateAtlasMarkup("Professions_Tracking_Herb")
+L["REAGENT_BAG_TAG"] = "     |A:Professions-Crafting-Orders-Icon:15:15:2:4|a"
 L["TACKLE_BOX_TAG"] = "Fi"
 L["COOKING_BAR_TAG"] = "Co"
 

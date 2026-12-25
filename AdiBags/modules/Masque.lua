@@ -43,9 +43,9 @@ function mod:OnEnable()
 	self.Masque = Masque
 
 	self.BackpackGroup = Masque:Group(addonName, L["Backpack"])
-	self.BackpackGroup:SetCallback(self.OnMasqueGroupChange, self)
+	self.BackpackGroup:RegisterCallback(self.OnMasqueGroupChange, self)
 	self.BankGroup = Masque:Group(addonName, L["Bank"])
-	self.BankGroup:SetCallback(self.OnMasqueGroupChange, self)
+	self.BankGroup:RegisterCallback(self.OnMasqueGroupChange, self)
 
 	self.BackpackButtonPool = addon:GetPool("ItemButton")
 	self.BankButtonPool = addon:GetPool("BankItemButton")

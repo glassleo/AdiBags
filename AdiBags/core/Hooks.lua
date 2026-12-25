@@ -32,7 +32,7 @@ local GetContainerNumSlots = C_Container and _G.C_Container.GetContainerNumSlots
 local NUM_BAG_SLOTS = _G.NUM_BAG_SLOTS
 local NUM_REAGENTBAG_SLOTS = _G.NUM_REAGENTBAG_SLOTS
 local NUM_TOTAL_EQUIPPED_BAG_SLOTS = _G.NUM_TOTAL_EQUIPPED_BAG_SLOTS
-local NUM_BANKBAGSLOTS = _G.NUM_BANKBAGSLOTS
+local NUM_BANKBAGSLOTS = 0
 local NUM_CONTAINER_FRAMES = _G.NUM_CONTAINER_FRAMES
 local pairs = _G.pairs
 --GLOBALS>
@@ -63,15 +63,7 @@ do
 	end
 
 	function IterateBuiltInContainers()
-		if addon:GetInteractingWindow() == "BANKFRAME" then
-			if addon.isRetail then
-				return iter, NUM_TOTAL_EQUIPPED_BAG_SLOTS+1 + NUM_BANKBAGSLOTS, -1
-			else
-				return iter, NUM_BAG_SLOTS + NUM_BANKBAGSLOTS, -1
-			end
-		else
-			return iter, NUM_BAG_SLOTS, -1
-		end
+		return iter, NUM_BAG_SLOTS, -1
 	end
 end
 
