@@ -642,7 +642,6 @@ local ZigiItems = {
 	[180654] = "9192. Ardenweald#Zone", -- Fae Ornament
 	-- -- Maldraxxus (93)
 	[175757] = "9193. Maldraxxus#Zone", -- Construct Supply Key
-	[183401] = "9193. Maldraxxus#Zone", -- Amethystine Dye
 	[178594] = "9193. Maldraxxus#Zone", -- Anima-bound Wraps
 	[180277] = "9193. Maldraxxus#Zone", -- Battlefront Ration Key
 	-- -- Bastion (94)
@@ -682,7 +681,6 @@ local ZigiItems = {
 	[170176] = "9288. Nazjatar#Zone", -- Fathom Ray Wing
 	[170167] = "9288. Nazjatar#Zone", -- Eel Fillet
 	[170183] = "9288. Nazjatar#Zone", -- Reefwalker Bark
-	[170184] = "9288. Nazjatar#Zone", -- Ancient Reefwalker Bark
 	[168053] = "9288. Nazjatar#Zone", -- Unusually Wise Hermit Crab
 	[170085] = "9288. Nazjatar#Zone", -- Naga Deployment Orders
 	-- -- Mechagon (89)
@@ -1263,7 +1261,6 @@ local ZigiItems = {
 	[15412]  = "0299. Leather#Tradeskill", -- Green Dragonscale
 	[8165]   = "0299. Leather#Tradeskill", -- Worn Dragonscale
 	[8154]   = "0299. Leather#Tradeskill", -- Scorpid Scale
-	[8150]   = "0299. Leather#Tradeskill", -- Deeprock Salt
 	[8172]   = "0299. Leather#Tradeskill", -- Cured Thick Hide
 	[8167]   = "0299. Leather#Tradeskill", -- Turtle Scale
 	[5785]   = "0299. Leather#Tradeskill", -- Thick Murloc Scale
@@ -1444,7 +1441,6 @@ local ZigiItems = {
 	[108302] = "Openable|Item:108302:10|0398. Outland Metal & Stone#Tradeskill", -- Adamantite Ore Nugget
 	[108301] = "Openable|Item:108301:10|0398. Outland Metal & Stone#Tradeskill", -- Fel Iron Ore Nugget
 	-- -- Metal & Stone (99)
-	[17771]  = "0399. Metal & Stone#Tradeskill", -- Enchanted Elementium Bar
 	[18562]  = "0399. Metal & Stone#Tradeskill", -- Elementium Ingot
 	[18567]  = "0399. Metal & Stone#Tradeskill", -- Elemental Flux
 	[17203]  = "0399. Metal & Stone#Tradeskill", -- Sulfuron Ingot
@@ -1510,7 +1506,6 @@ local ZigiItems = {
 	[222697] = "0489. Khaz Algar Cooking#Tradeskill", -- Coreway Dust
 	[222696] = "0489. Khaz Algar Cooking#Tradeskill", -- Crunchy Peppers
 	[220136] = "0489. Khaz Algar Cooking#Tradeskill", -- Crystalline Sturgeon
-	[220152] = "0489. Khaz Algar Cooking#Tradeskill", -- Cursed Ghoulfish
 	[220134] = "0489. Khaz Algar Cooking#Tradeskill", -- Dilly-Dally Dace
 	[220143] = "0489. Khaz Algar Cooking#Tradeskill", -- Dornish Pike
 	[225876] = "0489. Khaz Algar Cooking#Tradeskill", -- Fine Egg Powder
@@ -2639,7 +2634,6 @@ local ZigiItems = {
 	[212508] = "0989. Khaz Algar Jewelcrafting#Tradeskill", -- Stunning Sapphire
 	-- -- Dragon Isles (90)
 	[194545] = "0990. Dragon Isles Jewelcrafting#Tradeskill", -- Prismatic Ore
-	[203413] = "0990. Dragon Isles Jewelcrafting#Tradeskill", -- Crystal Tuning Fork
 	[192852] = "0990. Dragon Isles Jewelcrafting#Tradeskill", -- Alexstraszite
 	[192855] = "0990. Dragon Isles Jewelcrafting#Tradeskill", -- Alexstraszite
 	[192853] = "0990. Dragon Isles Jewelcrafting#Tradeskill", -- Alexstraszite
@@ -6605,7 +6599,6 @@ local ZigiItems = {
 	[200093] = "02. Reputation#Miscellaneous", -- Centaur Hunting Trophy
 	[192055] = "02. Reputation#Miscellaneous", -- Dragon Isles Artifact
 	[199906] = "02. Reputation#Miscellaneous", -- Titan Relic
-	[191299] = "02. Reputation#Miscellaneous", -- Tribute to the Enlightened
 	[71088]  = "02. Reputation#Miscellaneous", -- Bilgewater Writ of Commendation
 	[45720]  = "02. Reputation#Miscellaneous", -- Sen'jin Commendation Badge
 	[70150]  = "02. Reputation#Miscellaneous", -- Sen'jin Writ of Commendation
@@ -8620,14 +8613,6 @@ local ZigiItems = {
 	[31095] = "Openable|HUNTER,SHAMAN,WARRIOR|Warbound?", -- Helm of the Forgotten Protector
 	[31100] = "Openable|HUNTER,SHAMAN,WARRIOR|Warbound?", -- Leggings of the Forgotten Protector
 	[31103] = "Openable|HUNTER,SHAMAN,WARRIOR|Warbound?", -- Pauldrons of the Forgotten Protector
-	[34855] = "Openable|DEATHKNIGHT,DRUID,MAGE,ROGUE|Warbound?", -- Belt of the Forgotten Vanquisher
-	[34858] = "Openable|DEATHKNIGHT,DRUID,MAGE,ROGUE|Warbound?", -- Boots of the Forgotten Vanquisher
-	[34852] = "Openable|DEATHKNIGHT,DRUID,MAGE,ROGUE|Warbound?", -- Bracers of the Forgotten Vanquisher
-	[31090] = "Openable|DEATHKNIGHT,DRUID,MAGE,ROGUE|Warbound?", -- Chestguard of the Forgotten Vanquisher
-	[31093] = "Openable|DEATHKNIGHT,DRUID,MAGE,ROGUE|Warbound?", -- Gloves of the Forgotten Vanquisher
-	[31096] = "Openable|DEATHKNIGHT,DRUID,MAGE,ROGUE|Warbound?", -- Helm of the Forgotten Vanquisher
-	[31099] = "Openable|DEATHKNIGHT,DRUID,MAGE,ROGUE|Warbound?", -- Leggings of the Forgotten Vanquisher
-	[31102] = "Openable|DEATHKNIGHT,DRUID,MAGE,ROGUE|Warbound?", -- Pauldrons of the Forgotten Vanquisher
 	-- -- -- Naxxramas / The Obsidian Sanctum / The Eye of Eternity
 	[40625] = "Openable|PALADIN,PRIEST,WARLOCK|Warbound?", -- Breastplate of the Lost Conqueror
 	[40610] = "Openable|PALADIN,PRIEST,WARLOCK|Warbound?", -- Chestguard of the Lost Conqueror
@@ -10037,8 +10022,6 @@ local ZigiItems = {
 	[216890] = "Learnable", -- Black Duck Disguise
 	-- -- Nazjatar
 	[169885] = "Learnable|Quest:56766", -- Budding Deepcoral
-	-- -- Vashj'ir
-	[54465] = "Learnable", -- Vashj'ir Seahorse
 	-- -- Azeroth Mini
 	[169895] = "Learnable", -- Azeroth Mini: Beastbot
 	[169852] = "Learnable", -- Azeroth Mini: Blastatron
@@ -11864,7 +11847,6 @@ local ZigiItems = {
 	[232711] = "Learnable", -- Ensemble: Prized Gladiator's Warrior Armor
 	[233052] = "Learnable", -- Ensemble: Radiant Vestments of the Heavens
 	[233050] = "Learnable", -- Ensemble: Shining Vestments of the Heavens
-	[237379] = "Learnable", -- Ensemble: Stormstout's Collection
 	[235664] = "Learnable", -- Ensemble: Topsy Turvy Mask Set
 	[234382] = "Learnable", -- Ensemble: Unkindled Waxweave Panoply
 	[237224] = "Learnable", -- Ensemble: Woodland Attire of the Fox
