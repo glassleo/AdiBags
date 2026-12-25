@@ -23,8 +23,6 @@ local addonName, addon = ...
 
 --<GLOBALS
 local _G = _G
-local BankButtonIDToInvSlotID = _G.BankButtonIDToInvSlotID
-local BANK_CONTAINER = BANK_CONTAINER or ( Enum.BagIndex and Enum.BagIndex.Bank ) or -1
 local ContainerFrame_UpdateCooldown = _G.ContainerFrame_UpdateCooldown
 local format = _G.format
 local GetContainerItemID = C_Container and _G.C_Container.GetContainerItemID or _G.GetContainerItemID
@@ -37,7 +35,6 @@ local GetItemQualityColor = _G.GetItemQualityColor
 local hooksecurefunc = _G.hooksecurefunc
 local IsBattlePayItem = C_Container and _G.C_Container.IsBattlePayItem or _G.IsBattlePayItem
 local IsContainerItemAnUpgrade = _G.IsContainerItemAnUpgrade
-local IsInventoryItemLocked = _G.IsInventoryItemLocked
 local SplitContainerItem = C_Container and _G.C_Container.SplitContainerItem or _G.SplitContainerItem
 local ITEM_QUALITY_COMMON
 local ITEM_QUALITY_POOR
@@ -144,49 +141,13 @@ function buttonProto:SplitStack(split)
 end
 
 --------------------------------------------------------------------------------
--- Generic bank button sub-type
---------------------------------------------------------------------------------
-
-local bankButtonClass, bankButtonProto = addon:NewClass("BankItemButton", "ItemButton")
-bankButtonClass.frameTemplate = "BankItemButtonGenericTemplate"
-
-function bankButtonProto:OnAcquire(container, bag, slot)
-	self.GetInventorySlot = nil -- Remove the method added by the template
-	self.inventorySlot = bag == REAGENTBANK_CONTAINER and ReagentBankButtonIDToInvSlotID(slot) or BankButtonIDToInvSlotID(slot)
-	return buttonProto.OnAcquire(self, container, bag, slot)
-end
-
-function bankButtonProto:IsLocked()
-	return IsInventoryItemLocked(self.inventorySlot)
-end
-
-function bankButtonProto:UpdateNew()
-	-- Not supported
-end
-
-function bankButtonProto:GetInventorySlot()
-	return self.inventorySlot
-end
-
-function bankButtonProto:UpdateUpgradeIcon()
-	if self.bag ~= BANK_CONTAINER and self.bag ~= REAGENTBANK_CONTAINER then
-		buttonProto.UpdateUpgradeIcon(self)
-	end
-end
-
---------------------------------------------------------------------------------
 -- Pools and acquistion
 --------------------------------------------------------------------------------
 
 local containerButtonPool = addon:CreatePool(buttonClass)
-local bankButtonPool = addon:CreatePool(bankButtonClass)
 
 function addon:AcquireItemButton(container, bag, slot)
-	if bag == BANK_CONTAINER or bag == REAGENTBANK_CONTAINER then
-		return bankButtonPool:Acquire(container, bag, slot)
-	else
-		return containerButtonPool:Acquire(container, bag, slot)
-	end
+	return containerButtonPool:Acquire(container, bag, slot)
 end
 
 -- Pre-spawn a bunch of buttons, when we are out of combat
@@ -229,11 +190,6 @@ end
 
 function buttonProto:GetBagFamily()
 	return self.bagFamily
-end
-
-local BANK_BAG_IDS = addon.BAG_IDS.BANK
-function buttonProto:IsBank()
-	return not not BANK_BAG_IDS[self.bag]
 end
 
 function buttonProto:IsStack()
@@ -712,10 +668,6 @@ end
 
 function stackProto:GetItemLink()
 	return self.button and self.button:GetItemLink()
-end
-
-function stackProto:IsBank()
-	return self.button and self.button:IsBank()
 end
 
 function stackProto:GetBagFamily()

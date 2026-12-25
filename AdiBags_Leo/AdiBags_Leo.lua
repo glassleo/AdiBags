@@ -116,13 +116,10 @@ local ZigiItems = {
 	[187786] = "Mythic Keystone", -- Timeworn Keystone
 
 
-	--[[ ! Bank Stuff ! ]]--
-
-	[6948]   = "Bank Items#Junk", -- Hearthstone
-	[138393] = "Bank Items#Junk", -- Essence Swapper
-
-
 	--[[ ! Stuff ! ]]--
+
+	[6948]   = "Stuff#Junk", -- Hearthstone
+	[138393] = "Stuff#Junk", -- Essence Swapper
 
 	-- Teleport Item
 	[249699] = "Stuff#Junk", -- Shadowguard Translocator
@@ -21181,11 +21178,11 @@ function Zigi:CheckItem(id, bag, slot, bypass)
 							match = true
 						end
 					elseif string.match(v, "Item:(%d+):%d+") then
-						if (C_Item.GetItemCount(tonumber(string.match(v, "Item:(%d+):%d+") or 0), true, false, true) >= tonumber(string.match(v, "Item:%d+:(%d+)") or 0)) then
+						if (C_Item.GetItemCount(tonumber(string.match(v, "Item:(%d+):%d+") or 0)) >= tonumber(string.match(v, "Item:%d+:(%d+)") or 0)) then
 							match = true
 						end
 					elseif string.match(v, "Item:(%d+)") then
-						if (C_Item.GetItemCount(tonumber(string.match(v, "Item:(%d+)") or 0), true, false, true) >= 1) then
+						if (C_Item.GetItemCount(tonumber(string.match(v, "Item:(%d+)") or 0)) >= 1) then
 							match = true
 						end
 					elseif string.match(v, "Currency:(%d+):%d+") then

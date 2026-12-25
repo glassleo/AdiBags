@@ -25,7 +25,6 @@ local L = addon.L
 --<GLOBALS
 local _G = _G
 local ADDON_LOAD_FAILED = _G.ADDON_LOAD_FAILED
-local BANK_CONTAINER = _G.BANK_CONTAINER or ( Enum.BagIndex and Enum.BagIndex.Bank ) or -1
 local REAGENTBAG_CONTAINER = ( Enum.BagIndex and Enum.BagIndex.REAGENTBAG_CONTAINER ) or 5
 local CloseWindows = _G.CloseWindows
 local CreateFrame = _G.CreateFrame
@@ -35,7 +34,6 @@ local geterrorhandler = _G.geterrorhandler
 local InterfaceOptions_AddCategory = _G.InterfaceOptions_AddCategory
 local LoadAddOn = C_AddOns.LoadAddOn
 local next = _G.next
-local NUM_BANKGENERIC_SLOTS = 0
 local pairs = _G.pairs
 local pcall = _G.pcall
 local print = _G.print
@@ -150,8 +148,6 @@ function addon:OnEnable()
 	self:RegisterMessage('AdiBags_BagClosed', 'LayoutBags')
 	
 	-- Track most windows involving items
-	self:RegisterEvent('BANKFRAME_OPENED', 'UpdateInteractingWindow')
-	self:RegisterEvent('BANKFRAME_CLOSED', 'UpdateInteractingWindow')
 	self:RegisterEvent('MAIL_SHOW', 'UpdateInteractingWindow')
 	self:RegisterEvent('MAIL_CLOSED', 'UpdateInteractingWindow')
 	self:RegisterEvent('MERCHANT_SHOW', 'UpdateInteractingWindow')
@@ -160,8 +156,6 @@ function addon:OnEnable()
 	self:RegisterEvent('AUCTION_HOUSE_CLOSED', 'UpdateInteractingWindow')
 	self:RegisterEvent('TRADE_SHOW', 'UpdateInteractingWindow')
 	self:RegisterEvent('TRADE_CLOSED', 'UpdateInteractingWindow')
-	self:RegisterEvent('GUILDBANKFRAME_OPENED', 'UpdateInteractingWindow')
-	self:RegisterEvent('GUILDBANKFRAME_CLOSED', 'UpdateInteractingWindow')
 	self:RegisterEvent('SOCKET_INFO_UPDATE', 'UpdateInteractingWindow')
 	self:RegisterEvent('SOCKET_INFO_CLOSE', 'UpdateInteractingWindow')
 
@@ -256,13 +250,7 @@ function addon:UpgradeProfile()
 			end
 
 			-- Update the color data.
-			if key == "backpack" then
-				addon.db.profile.theme[key].color = skin.BackpackColor
-			elseif key == "bank" then
-				addon.db.profile.theme[key].color = skin.BankColor
-			elseif key == "reagentBank" then
-				addon.db.profile.theme[key].color = skin.ReagentBankColor
-			end
+			addon.db.profile.theme[key].color = skin.BackpackColor
 
 		end
 
@@ -339,10 +327,9 @@ addon:SetDefaultModulePrototype(moduleProto)
 --------------------------------------------------------------------------------
 
 local updatedBags = {}
-local updatedBank = { [BANK_CONTAINER] = true }
-local updatedReagentBank = {}
 
 function addon:BAG_UPDATE(event, bag)
+	if not self.BAG_IDS.BAGS[bag] then return end
 	updatedBags[bag] = true
 	self:SendMessage('AdiBags_BagUpdated', updatedBags)
 	wipe(updatedBags)
@@ -351,24 +338,6 @@ end
 function addon:BAG_UPDATE_DELAYED(event)
 	self:SendMessage('AdiBags_BagUpdated', updatedBags)
 	wipe(updatedBags)
-end
-
-function addon:BankUpdated(slots)
-	-- Wrap several PLAYERBANKSLOTS_CHANGED into one AdiBags_BagUpdated message
-	for slot in pairs(slots) do
-		if slot > 0 and slot <= NUM_BANKGENERIC_SLOTS then
-			return self:SendMessage('AdiBags_BagUpdated', updatedBank)
-		end
-	end
-end
-
-function addon:ReagentBankUpdated(slots)
-	-- Wrap several PLAYERREAGANBANKSLOTS_CHANGED into one AdiBags_BagUpdated message
-	for slot in pairs(slots) do
-		if slot > 0 and slot <= 98 then
-			return self:SendMessage('AdiBags_BagUpdated', updatedReagentBank)
-		end
-	end
 end
 
 function addon:ConfigChanged(vars)
@@ -432,7 +401,7 @@ function addon:SetGlobalLock(locked)
 end
 
 --------------------------------------------------------------------------------
--- Track windows related to item interaction (merchant, mail, bank, ...)
+-- Track windows related to item interaction (merchant, mail, ...)
 --------------------------------------------------------------------------------
 
 do
@@ -443,7 +412,6 @@ do
 		if new ~= current then
 			local old = current
 			current = new
-			self.atBank = (current == "BANKFRAME")
 			if self.db.profile.virtualStacks.notWhenTrading ~= 0 then
 				self:SendMessage('AdiBags_FiltersChanged', true)
 			end
@@ -472,7 +440,7 @@ function addon:ShouldStack(slotData)
 	local window, unstack = self:GetInteractingWindow(), 0
 	if window then
 		unstack = conf.notWhenTrading
-		if unstack >= 4 and window ~= "BANKFRAME" then
+		if unstack >= 4 then
 			return
 		end
 	end
@@ -496,13 +464,8 @@ end
 
 local LSM = LibStub('LibSharedMedia-3.0')
 
-function addon:GetContainerSkin(containerName, isReagentBank)
-	local skin
-	if isReagentBank then
-		skin = addon.db.profile.theme.reagentBank
-	else
-		skin = addon.db.profile.theme[string.lower(containerName)]
-	end
+function addon:GetContainerSkin(containerName)
+	local skin = addon.db.profile.theme[string.lower(containerName)]
 
 	local r, g, b, a = unpack(skin.color, 1, 4)
 	local backdrop = addon.BACKDROP

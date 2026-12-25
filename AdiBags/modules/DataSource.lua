@@ -59,7 +59,6 @@ function mod:OnInitialize()
 	self.db = addon.db:RegisterNamespace(self.moduleName, {
 		profile = {
 			format = 'free/total',
-			showBank = true,
 			mergeBags = false,
 			showIcons = true,
 			showTags = true,
@@ -74,19 +73,7 @@ function mod:OnEnable()
 		created = true
 	end
 	self:RegisterBucketEvent('BAG_UPDATE', 0.5, "Update")
-	self:RegisterEvent('BANKFRAME_OPENED')
-	self:RegisterEvent('BANKFRAME_CLOSED')
 	self:Update()
-end
-
-function mod:BANKFRAME_OPENED()
-	self.atBank = true
-	return self:Update()
-end
-
-function mod:BANKFRAME_CLOSED()
-	self.atBank = false
-	return self:Update()
 end
 
 local FAMILY_ORDER = {
@@ -151,12 +138,7 @@ local function BuildSpaceString(bags)
 end
 
 function mod:Update(event)
-	local bags = BuildSpaceString(addon.BAG_IDS.BAGS)
-	if self.atBank and self.db.profile.showBank then
-		dataobj.text = format("%s |cff7777ff%s|r", bags, BuildSpaceString(addon.BAG_IDS.BANK))
-	else
-		dataobj.text = bags
-	end
+	dataobj.text = BuildSpaceString(addon.BAG_IDS.BAGS)
 end
 
 function mod:GetOptions()
@@ -172,12 +154,6 @@ function mod:GetOptions()
 				['free'] = L['Free space'],
 				['inUse'] = L['Space in use']
 			}
-		},
-		showBank = {
-			name = L['Show bank usage'],
-			desc = L['Check this to show space at your bank in the plugin.'],
-			type = 'toggle',
-			order = 20,
 		},
 		mergeBags = {
 			name = L['Merge bag types'],

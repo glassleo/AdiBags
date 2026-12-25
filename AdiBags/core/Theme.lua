@@ -42,17 +42,15 @@ function addon:SetTheme(name)
   local skin = self.db.profile.theme.themes[name]
 
   -- Copy each section over manually, so we don't break font settings.
-  for _, key in ipairs({'backpack', 'bank', 'reagentBank'}) do
-    addon.db.profile.theme[key].background = skin[key].background
-    addon.db.profile.theme[key].border = skin[key].border
-    addon.db.profile.theme[key].insets = skin[key].insets
-    addon.db.profile.theme[key].borderWidth = skin[key].borderWidth
-    for k, v in pairs(skin[key].bagFont) do
-      addon.db.profile.theme[key].bagFont[k] = v
-    end
-    for k, v in pairs(skin[key].sectionFont) do
-      addon.db.profile.theme[key].sectionFont[k] = v
-    end
+  addon.db.profile.theme.backpack.background = skin.backpack.background
+  addon.db.profile.theme.backpack.border = skin.backpack.border
+  addon.db.profile.theme.backpack.insets = skin.backpack.insets
+  addon.db.profile.theme.backpack.borderWidth = skin.backpack.borderWidth
+  for k, v in pairs(skin.backpack.bagFont) do
+    addon.db.profile.theme.backpack.bagFont[k] = v
+  end
+  for k, v in pairs(skin.backpack.sectionFont) do
+    addon.db.profile.theme.backpack.sectionFont[k] = v
   end
   
   self.db.profile.theme.currentTheme = name
@@ -67,8 +65,6 @@ function addon:NewTheme(name)
   assert(not self:ThemeExists(name), 'A theme by this name already exists.')
   local theme = {
     backpack = _G.CopyTable(addon.db.profile.theme.backpack),
-    bank = _G.CopyTable(addon.db.profile.theme.bank),
-    reagentBank = _G.CopyTable(addon.db.profile.theme.reagentBank)
   }
   self:UpsertTheme(name, theme)
 end
@@ -77,8 +73,6 @@ function addon:SaveTheme()
   assert(addon:GetCurrentTheme() ~= 'default', 'Cannot save over the default theme.')
   local theme = {
     backpack = _G.CopyTable(addon.db.profile.theme.backpack),
-    bank = _G.CopyTable(addon.db.profile.theme.bank),
-    reagentBank = _G.CopyTable(addon.db.profile.theme.reagentBank)
   }
   self:UpsertTheme(self.db.profile.theme.currentTheme, theme)
 end

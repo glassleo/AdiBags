@@ -60,7 +60,6 @@ function mod:OnDisable()
 end
 
 function mod:OnBagFrameCreated(bag)
-	if tostring(bag) == "AdiBags_Bank" then return end
 	local container = bag:GetFrame()
 	local button = container:CreateModuleButton("transmog-icon-hidden", 5, Button_OnClick, {
 		L["|cffffd100Show or hide your Stuff|r"]
@@ -70,20 +69,12 @@ function mod:OnBagFrameCreated(bag)
 end
 
 function Button_OnClick(button)
-	local key1 = "Junk#Stuff"
-	local section1 = button.container.sections[key1]
-	local key2 = "Junk#Bank Stuff"
-	local section2 = button.container.sections[key2]
-	if section1 then
-		if section2 then
-			section2:SetCollapsed(not section1:IsCollapsed())
-		else
-			addon.db.char.collapsedSections[key2] = not addon.db.char.collapsedSections[key1]
-		end
-		section1:SetCollapsed(not section1:IsCollapsed())
+	local key = "Junk#Stuff"
+	local section = button.container.sections[key]
+	if section then
+		section:SetCollapsed(not section:IsCollapsed())
 	else
-		addon.db.char.collapsedSections[key2] = not addon.db.char.collapsedSections[key1]
-		addon.db.char.collapsedSections[key1] = not addon.db.char.collapsedSections[key1]
+		addon.db.char.collapsedSections[key] = not addon.db.char.collapsedSections[key]
 		mod:SendMessage('AdiBags_LayoutChanged')
 	end
 end
