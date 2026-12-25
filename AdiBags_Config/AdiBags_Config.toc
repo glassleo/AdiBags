@@ -1,4 +1,4 @@
-## Interface: 120007
+## Interface: 120107
 
 ## Title: AdiBags Configuration
 ## Notes: Adirelle's bag addon
