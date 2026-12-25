@@ -1,4 +1,4 @@
-## Interface: 120100
+## Interface: 120107
 ## Title: AdiBags: |cff4dc48aLeo|r
 ## Notes: Adds Leo's filters to AdiBags
 ## Author: Leo
