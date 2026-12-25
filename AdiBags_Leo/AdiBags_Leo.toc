@@ -1,0 +1,10 @@
+## Interface: 120100
+## Title: AdiBags: |cff4dc48aLeo|r
+## Notes: Adds Leo's filters to AdiBags
+## Author: Leo
+## IconTexture: 3610516
+## Category: Inventory
+## Version: Perpetual
+## Dependencies: AdiBags, Breadcrumbs
+
+AdiBags_Leo.lua
