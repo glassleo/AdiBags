@@ -377,10 +377,6 @@ function addon:ConfigChanged(vars)
 	end
 	if vars.sortingOrder then
 		return self:SetSortingOrder(self.db.profile.sortingOrder)
-	elseif vars.maxHeight then
-		return self:SendMessage('AdiBags_LayoutChanged')
-	elseif vars.scale then
-		return self:LayoutBags()
 	elseif vars.positionMode then
 		return self:UpdatePositionMode()
 	else

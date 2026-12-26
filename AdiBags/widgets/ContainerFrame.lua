@@ -97,6 +97,7 @@ local bagSlots = {}
 function containerProto:OnCreate(name, bagObject)
 	self:SetParent(UIParent)
 	containerParentProto.OnCreate(self)
+	self:SetScale(addon.BACKPACK_SCALE)
 	Mixin(self, BackdropTemplateMixin)
 
 	--self:EnableMouse(true)
@@ -1056,7 +1057,6 @@ function containerProto:FullUpdate()
 	self.forceLayout = false
 	self:Debug('Do FullUpdate')
 
-	local settings = addon.db.profile
 	local columnWidth = addon.BACKPACK_COLUMN_WIDTH
 
 	self.ToSortSection:Clear()
@@ -1074,7 +1074,7 @@ function containerProto:FullUpdate()
 	else
 		local uiScale, uiWidth, uiHeight = UIParent:GetEffectiveScale(), UIParent:GetSize()
 		local selfScale = self:GetEffectiveScale()
-		local maxHeight = max(maxSectionHeight, settings.maxHeight * uiHeight * uiScale / selfScale - (ITEM_SIZE + ITEM_SPACING + HEADER_SIZE))
+		local maxHeight = max(maxSectionHeight, addon.BACKPACK_MAX_HEIGHT * uiHeight * uiScale / selfScale - (ITEM_SIZE + ITEM_SPACING + HEADER_SIZE))
 		local contentWidth, contentHeight = self:LayoutSections(maxHeight, columnWidth, self.minWidth, sections)
 		if not addon.db.profile.gridLayout then
 			self.Content:SetSize(contentWidth, contentHeight)
