@@ -108,8 +108,10 @@ function buttonProto:OnAcquire(container, bag, slot)
 	self.slot = slot
 	self.stack = nil
 	self:SetParent(addon.itemParentFrames[bag])
-	--TODO(lobato): Add this when (if?) Blizzard fixes taint for bags
-	--self:SetBagID(bag)
+	-- Keep the template bag ID in sync when a pooled button changes bags.
+	if self.SetBagID then
+		self:SetBagID(bag)
+	end
 	self:SetID(slot)
 	self:FullUpdate()
 	addon:SendMessage("AdiBags_AcquireButton", self)
