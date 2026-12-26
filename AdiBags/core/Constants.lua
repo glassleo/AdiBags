@@ -133,15 +133,10 @@ addon.DEFAULT_SETTINGS = {
 		},
 		theme = {
 			currentTheme = "default",
-			backpack = {
-				background = "Blizzard Dialog Background",
-				border = "Blizzard Tooltip",
-			},
+			backpack = {},
 			themes = {
 				default = {
 					backpack = {
-						background = "Blizzard Dialog Background",
-						border = "Blizzard Tooltip",
 						bagFont = addon.BagFontDefault,
 						sectionFont = addon.SectionFontDefault,
 					},

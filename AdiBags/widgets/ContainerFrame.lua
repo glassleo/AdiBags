@@ -534,7 +534,7 @@ end
 --------------------------------------------------------------------------------
 
 function containerProto:UpdateSkin()
-	local backdrop, r, g, b, a = addon:GetContainerSkin(self.name)
+	local backdrop, r, g, b, a = addon:GetContainerSkin()
 	self:SetBackdrop(backdrop)
 	self:ApplyBackdrop()
 	self:SetBackdropColor(r, g, b, a)

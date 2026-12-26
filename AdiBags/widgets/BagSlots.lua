@@ -341,7 +341,7 @@ local function Panel_OnHide(self)
 end
 
 local function Panel_UpdateSkin(self)
-	local backdrop, r, g, b, a = addon:GetContainerSkin(self:GetParent().name)
+	local backdrop, r, g, b, a = addon:GetContainerSkin()
 	self:SetBackdrop(backdrop)
 	self:SetBackdropColor(r, g, b, a)
 	local m = max(r, g, b)
