@@ -156,10 +156,8 @@ function addon:OnEnable()
 	self:RegisterEvent('AUCTION_HOUSE_CLOSED', 'UpdateInteractingWindow')
 	self:RegisterEvent('TRADE_SHOW', 'UpdateInteractingWindow')
 	self:RegisterEvent('TRADE_CLOSED', 'UpdateInteractingWindow')
-	self:RegisterEvent('BANKFRAME_OPENED', 'UpdateInteractingWindow')
-	self:RegisterEvent('BANKFRAME_CLOSED', 'UpdateInteractingWindow')
-	self:RegisterEvent('GUILDBANKFRAME_OPENED', 'UpdateInteractingWindow')
-	self:RegisterEvent('GUILDBANKFRAME_CLOSED', 'UpdateInteractingWindow')
+	self:RegisterEvent('PLAYER_INTERACTION_MANAGER_FRAME_SHOW', 'OnBankInteraction')
+	self:RegisterEvent('PLAYER_INTERACTION_MANAGER_FRAME_HIDE', 'OnBankInteraction')
 	self:RegisterEvent('SOCKET_INFO_UPDATE', 'UpdateInteractingWindow')
 	self:RegisterEvent('SOCKET_INFO_CLOSE', 'UpdateInteractingWindow')
 
@@ -410,6 +408,23 @@ end
 
 do
 	local current
+	local interaction = Enum.PlayerInteractionType
+	local bankWindows = {
+		[interaction.Banker] = "BANKFRAME",
+		[interaction.AccountBanker] = "BANKFRAME",
+		[interaction.GuildBanker] = "GUILDBANKFRAME",
+	}
+
+	function addon:OnBankInteraction(event, interactionType)
+		local window = bankWindows[interactionType]
+		if not window then return end
+		if event == "PLAYER_INTERACTION_MANAGER_FRAME_SHOW" then
+			self:UpdateInteractingWindow(window .. "_OPENED")
+		elseif current == window then
+			self:UpdateInteractingWindow(window .. "_CLOSED")
+		end
+	end
+
 	function addon:UpdateInteractingWindow(event, ...)
 		local new = strmatch(event, '^([_%w]+)_OPEN') or strmatch(event, '^([_%w]+)_SHOW$') or strmatch(event, '^([_%w]+)_UPDATE$')
 		self:Debug('UpdateInteractingWindow', event, current, '=>', new, '|', ...)
