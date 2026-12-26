@@ -113,9 +113,6 @@ addon.SectionFontDefault = addon:GetFontDefaults(GameFontNormalLeft)
 addon.DEFAULT_SETTINGS = {
 	profile = {
 		enabled = true,
-		bags = {
-			["*"] = true,
-		},
 		positions = {
 			anchor = { point = "BOTTOMRIGHT", xOffset = -32, yOffset = 200 },
 			Backpack = { point = "BOTTOMRIGHT", xOffset = -32, yOffset = 200 },

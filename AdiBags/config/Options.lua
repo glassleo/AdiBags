@@ -307,12 +307,6 @@ local function GetOptions()
 	local profiles = LibStub('AceDBOptions-3.0'):GetOptionsTable(addon.db)
 	profiles.order = 600
 	profiles.disabled = false
-	local bagList = {}
-	for name, module in addon:IterateModules() do
-		if module.isBag then
-			bagList[module.bagName] = L[module.bagName]
-		end
-	end
 	options = {
 		--[==[@debug@
 		name = addonName..' DEV',
@@ -339,20 +333,6 @@ local function GetOptions()
 				width = 'double',
 				type = 'toggle',
 				order = 110,
-			},
-			bags = {
-				name = L['Bags'],
-				type = 'group',
-				order = 120,
-				args = {
-					bags = {
-						name = L['Enabled bags'],
-						desc = L['Select which bags AdiBags should display.'],
-						type = 'multiselect',
-						order = 90,
-						values = bagList,
-					},
-				},
 			},
 			theme = {
 				name = L['Theme'],

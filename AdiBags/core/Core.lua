@@ -167,7 +167,7 @@ function addon:OnEnable()
 		if module.isFilter then
 			module:SetEnabledState(self.db.profile.filters[module.moduleName])
 		elseif module.isBag then
-			module:SetEnabledState(self.db.profile.bags[module.bagName])
+			module:SetEnabledState(true)
 		else
 			module:SetEnabledState(self.db.profile.modules[module.moduleName])
 		end
@@ -361,15 +361,6 @@ function addon:ConfigChanged(vars)
 		for name in pairs(vars) do
 			if strmatch(name, 'virtualStacks') then
 				return self:SendMessage('AdiBags_FiltersChanged')
-			elseif strmatch(name, 'bags%.') then
-				local _, bagName = strsplit('.', name)
-				local bag = self:GetModule(bagName)
-				local enabled = self.db.profile.bags[bagName]
-				if enabled and not bag:IsEnabled() then
-					bag:Enable()
-				elseif not enabled and bag:IsEnabled() then
-					bag:Disable()
-				end
 			elseif strmatch(name, '^theme%.font') then
 				return self:UpdateFonts()
 			end

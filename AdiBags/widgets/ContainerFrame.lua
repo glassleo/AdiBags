@@ -471,7 +471,7 @@ function containerProto:OnClick(...)
 	elseif kind == "merchant" then
 		itemLink = GetMerchantItemLink(data1)
 	elseif ... == "RightButton" and addon.db.profile.rightClickConfig then
-		return addon:OpenOptions('bags')
+		return addon:OpenOptions()
 	else
 		return
 	end
