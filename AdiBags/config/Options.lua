@@ -37,7 +37,6 @@ local safecall = addon.safecall
 
 local AceGUI = LibStub("AceGUI-3.0");
 local AceConfigDialog = LibStub('AceConfigDialog-3.0')
-local LSM = LibStub('LibSharedMedia-3.0')
 
 local options
 
@@ -236,34 +235,6 @@ local function UpdateFilterOrder()
 	end
 end
 
-local function CreateBagOptions(name, key)
-	local option = {
-		name = L[name],
-		type = 'group',
-		args = {
-			background = {
-				name = L['Background'],
-				type = 'select',
-				disabled = function() return addon.db.profile.theme.currentTheme == 'default' end,
-				dialogControl = 'LSM30_Background',
-				values = AceGUIWidgetLSMlists.background,
-				order = 10,
-				arg = { "theme", key, "background" },
-			},
-			border = {
-				name = L['Border'],
-				type = 'select',
-				disabled = function() return addon.db.profile.theme.currentTheme == 'default' end,
-				dialogControl = 'LSM30_Border',
-				values = AceGUIWidgetLSMlists.border,
-				order = 30,
-				arg = { "theme", key, "border" },
-			},
-		}
-	}
-	return option
-end
-
 --------------------------------------------------------------------------------
 -- Core options
 --------------------------------------------------------------------------------
@@ -369,7 +340,6 @@ local function GetOptions()
 							},
 						}
 					},
-					backpack = CreateBagOptions("Backpack", "backpack"),
 				}
 			},
 			items = {

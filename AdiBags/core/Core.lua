@@ -232,10 +232,6 @@ function addon:UpgradeProfile()
 	local skin = addon.db.profile.skin
 	if skin then
 		for _, key in ipairs(bagKeys) do
-			-- Update the basic theme data.
-			addon.db.profile.theme[key].background = skin.background
-			addon.db.profile.theme[key].border = skin.border
-
 			-- Update font data, taking care not to create a new table as this breaks the font object.
 			if addon.db.profile.bagFont then
 				for k, v in pairs(addon.db.profile.bagFont) do
@@ -461,11 +457,9 @@ end
 
 local LSM = LibStub('LibSharedMedia-3.0')
 
-function addon:GetContainerSkin(containerName)
-	local skin = addon.db.profile.theme[string.lower(containerName)]
-
+function addon:GetContainerSkin()
 	local backdrop = addon.BACKDROP
-	backdrop.bgFile = LSM:Fetch(LSM.MediaType.BACKGROUND, skin.background)
-	backdrop.edgeFile = LSM:Fetch(LSM.MediaType.BORDER, skin.border)
+	backdrop.bgFile = LSM:Fetch(LSM.MediaType.BACKGROUND, "Blizzard Dialog Background")
+	backdrop.edgeFile = LSM:Fetch(LSM.MediaType.BORDER, "Drop Shadow")
 	return backdrop, 0, 0, 0, 1
 end
