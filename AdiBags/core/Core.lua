@@ -370,8 +370,6 @@ function addon:ConfigChanged(vars)
 				elseif not enabled and bag:IsEnabled() then
 					bag:Disable()
 				end
-			elseif strmatch(name, 'columnWidth') then
-				return self:SendMessage('AdiBags_LayoutChanged')
 			elseif strmatch(name, '^theme%.font') then
 				return self:UpdateFonts()
 			end
