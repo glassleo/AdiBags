@@ -250,16 +250,6 @@ local function CreateBagOptions(name, key)
 				order = 10,
 				arg = { "theme", key, "background" },
 			},
-			insets = {
-				name = L['Insets'],
-				type = 'range',
-				disabled = function() return addon.db.profile.theme.currentTheme == 'default' end,
-				order = 20,
-				min = -16,
-				max = 16,
-				step = 0.1,
-				arg = { "theme", key, "insets" },
-			},
 			border = {
 				name = L['Border'],
 				type = 'select',
@@ -268,24 +258,6 @@ local function CreateBagOptions(name, key)
 				values = AceGUIWidgetLSMlists.border,
 				order = 30,
 				arg = { "theme", key, "border" },
-			},
-			borderWidth = {
-				name = L['Border Width'],
-				type = 'range',
-				disabled = function() return addon.db.profile.theme.currentTheme == 'default' end,
-				order = 40,
-				min = 1,
-				max = 64,
-				step = 0.1,
-				arg = { "theme", key, "borderWidth" },
-			},
-		color = {
-				name = L['Color'],
-				type = 'color',
-				disabled = function() return addon.db.profile.theme.currentTheme == 'default' end,
-				order = 50,
-				hasAlpha = true,
-				arg = { "theme", key, "color" },
 			},
 		}
 	}
