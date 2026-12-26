@@ -404,16 +404,6 @@ local function GetOptions()
 						type = 'group',
 						inline = true,
 						args = {
-							compactLayout = {
-								name = L['Compact layout'],
-								desc = L['When enabled, AdiBags reorder the section to achieve a more compact layout.'],
-								type = 'toggle',
-								order = 135,
-								set = function(info, compactLayout)
-									addon.db.profile.compactLayout = compactLayout
-									addon:SendMessage('AdiBags_LayoutChanged')
-								end,
-							},
 							--[[
 							gridLayout = {
 								name = L['(BETA) Grid Layout'],

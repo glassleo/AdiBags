@@ -70,7 +70,6 @@ end
 function cellProto:OnRelease()
   self.frame:SetMovable(false)
   self.frame = nil
-  self.compact = false
   self.above:Release()
   self.below:Release()
   self:ClearAllPoints()
@@ -81,15 +80,7 @@ function cellProto:OnRelease()
   self:Hide()
 end
 
-function cellProto:SetCompact()
-  self.above:ClearAllPoints()
-  self.above:SetPoint("RIGHT", self, "LEFT", 10, 0)
-  self.above:SetWidth(20)
-  self.above:SetHeight(self:GetHeight())
-  self.above:SetVertical()
-end
-
-function cellProto:ClearCompact()
+function cellProto:PositionDropzone()
   self.above:ClearAllPoints()
   self.above:SetPoint("BOTTOMLEFT", self, "TOPLEFT", 0, -37)
   self.above:SetWidth(self:GetWidth())

@@ -966,17 +966,6 @@ function containerProto:PrepareSections(columnWidth, sections)
 	return maxHeight
 end
 
-local function FindFittingSection(maxWidth, sections)
-	local bestScore, bestIndex = math.huge
-	for index, section in ipairs(sections) do
-		local wasted = maxWidth - section:GetWidth()
-		if wasted >= 0 and wasted < bestScore then
-			bestScore, bestIndex = wasted, index
-		end
-	end
-	return bestIndex and tremove(sections, bestIndex)
-end
-
 local function GetNextSection(maxWidth, sections)
 	if sections[1] and sections[1]:GetWidth() <= maxWidth then
 		return tremove(sections, 1)
@@ -995,13 +984,12 @@ function containerProto:LayoutSections(maxHeight, columnWidth, minWidth, section
 	self:Debug('LayoutSections', maxHeight, columnWidth, minWidth)
 	local heights, widths, rows = { 0 }, {}, {}
 	local columnPixelWidth = (ITEM_SIZE + ITEM_SPACING) * columnWidth - ITEM_SPACING + SECTION_SPACING
-	local getSection = addon.db.profile.compactLayout and FindFittingSection or GetNextSection
 
 	local numRows, x, y, rowHeight, maxSectionHeight, previous = 0, 0, 0, 0, 0, nil
 	while next(sections) do
 		local section
 		if x > 0 then
-			section = getSection(columnPixelWidth - x, sections)
+			section = GetNextSection(columnPixelWidth - x, sections)
 			if section and previous then
 				-- Quick hack -- sometimes the same section is inserted twice for unknown reasons.
 				if section ~= previous then

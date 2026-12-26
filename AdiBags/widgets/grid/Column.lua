@@ -123,39 +123,16 @@ end
 function columnProto:Update()
   local w = self.minimumWidth
   local h = 0
-	local settings = addon.db.profile
-	local columnWidth = settings.columnWidth[self:GetParent().name]
-  local previousRow = 0
-  local cellOffset = 1
   for cellPos, cell in ipairs(self.cells) do
     cell.position = cellPos
     w = math.max(w, cell.frame:GetWidth()+4)
-    cell.compact = false
-    cell:ClearCompact()
+    cell:PositionDropzone()
     if cellPos == 1 then
       cell.frame:SetPoint("TOPLEFT", self)
-      previousRow = cell.frame.count
       h = h + cell.frame:GetHeight()
-    elseif addon.db.profile.compactLayout and (cell.frame.count + previousRow) <= columnWidth then
-        self:Debug("Sorting Section with button count, width", cell.key, cell.frame.count, columnWidth)
-        cell.frame:SetPoint("TOPLEFT", self.cells[cellPos-1].frame, "TOPRIGHT", 4, 0)
-        cell.compact = true
-        cell:SetCompact()
-        previousRow = previousRow + cell.frame.count
-        cellOffset = cellOffset + 1
-        w = math.min(w, w + cell.frame:GetWidth()+4)
-        self:Debug("Setting w to w", w)
-        local nextCell = self.cells[cellPos+1]
-        
-        if nextCell ~= nil and previousRow + nextCell.frame.count > columnWidth then
-          -- TODO(lobato): The current cell will be the last one of this row, expand
-          -- the drop zone for this cell all the way across the column.
-        end
     else
-        cell.frame:SetPoint("TOPLEFT", self.cells[cellPos-cellOffset], "BOTTOMLEFT", 0, -4)
-        previousRow = cell.frame.count
-        cellOffset = 1
-        h = h + cell.frame:GetHeight() + 4
+      cell.frame:SetPoint("TOPLEFT", self.cells[cellPos-1], "BOTTOMLEFT", 0, -4)
+      h = h + cell.frame:GetHeight() + 4
     end
   end
 
@@ -164,14 +141,6 @@ function columnProto:Update()
   for _, cell in pairs(self.cells) do
     cell.below:SetWidth(w)
     cell.above:SetWidth(w)
---[[
-    if cell.compact then
-      self:Debug("cell compact")
-      cell:SetCompact()
-    else
-      cell:ClearCompact()
-    end
-    ]]--
   end
 end
 
