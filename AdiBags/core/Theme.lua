@@ -44,7 +44,6 @@ function addon:SetTheme(name)
   -- Copy each section over manually, so we don't break font settings.
   addon.db.profile.theme.backpack.background = skin.backpack.background
   addon.db.profile.theme.backpack.border = skin.backpack.border
-  addon.db.profile.theme.backpack.borderWidth = skin.backpack.borderWidth
   for k, v in pairs(skin.backpack.bagFont) do
     addon.db.profile.theme.backpack.bagFont[k] = v
   end

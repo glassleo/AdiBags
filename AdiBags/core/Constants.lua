@@ -102,7 +102,7 @@ addon.BACKDROP = {
 	bgFile = [[Interface\Tooltips\UI-Tooltip-Background]],
 	edgeFile = [[Interface\Tooltips\UI-Tooltip-Border]],
 	tile = false,
-	edgeSize = 16,
+	edgeSize = 4,
 	insets = { left = 1, right = 1, top = 1, bottom = 1 },
 }
 
@@ -136,7 +136,6 @@ addon.DEFAULT_SETTINGS = {
 			backpack = {
 				background = "Blizzard Dialog Background",
 				border = "Blizzard Tooltip",
-				borderWidth = 16,
 				color = { 0, 0, 0, 1 },
 			},
 			themes = {
@@ -144,7 +143,6 @@ addon.DEFAULT_SETTINGS = {
 					backpack = {
 						background = "Blizzard Dialog Background",
 						border = "Blizzard Tooltip",
-						borderWidth = 16,
 						color = { 0, 0, 0, 1 },
 						bagFont = addon.BagFontDefault,
 						sectionFont = addon.SectionFontDefault,
