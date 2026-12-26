@@ -352,20 +352,6 @@ local function GetOptions()
 						order = 90,
 						values = bagList,
 					},
-					automatically = {
-						name = L['Automatically...'],
-						type = 'group',
-						inline = true,
-						order = 95,
-						args = {
-							autoOpen = {
-								name = L["Open"],
-								desc = L["Automatically open bags at merchants, mailboxes, ..."],
-								type = 'toggle',
-								order = 95,
-							},
-						}
-					},
 				},
 			},
 			theme = {

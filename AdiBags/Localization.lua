@@ -81,7 +81,6 @@ L["Drop an item there to add it to the list."] = true
 L["... including incomplete stacks"] = true
 L["Anchored"] = true
 L["At merchants, auction houses, ..."] = true
-L["Automatically open bags at merchants, mailboxes, ..."] = true
 L["Backpack color"] = true
 L["Backpack"] = true
 L["Bag background"] = true
