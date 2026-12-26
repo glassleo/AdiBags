@@ -40,7 +40,6 @@ local print = _G.print
 local strmatch = _G.strmatch
 local strsplit = _G.strsplit
 local type = _G.type
-local unpack = _G.unpack
 --GLOBALS>
 
 LibStub('AceAddon-3.0'):NewAddon(addon, addonName, 'ABEvent-1.0', 'ABBucket-1.0', 'AceHook-3.0', 'AceConsole-3.0')
@@ -248,10 +247,6 @@ function addon:UpgradeProfile()
 					addon.db.profile.theme[key].sectionFont[k] = v
 				end
 			end
-
-			-- Update the color data.
-			addon.db.profile.theme[key].color = skin.BackpackColor
-
 		end
 
 		-- Delete the old skin and font profile data.
@@ -469,9 +464,8 @@ local LSM = LibStub('LibSharedMedia-3.0')
 function addon:GetContainerSkin(containerName)
 	local skin = addon.db.profile.theme[string.lower(containerName)]
 
-	local r, g, b, a = unpack(skin.color, 1, 4)
 	local backdrop = addon.BACKDROP
 	backdrop.bgFile = LSM:Fetch(LSM.MediaType.BACKGROUND, skin.background)
 	backdrop.edgeFile = LSM:Fetch(LSM.MediaType.BORDER, skin.border)
-	return backdrop, r, g, b, a
+	return backdrop, 0, 0, 0, 1
 end

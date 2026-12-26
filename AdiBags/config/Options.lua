@@ -259,14 +259,6 @@ local function CreateBagOptions(name, key)
 				order = 30,
 				arg = { "theme", key, "border" },
 			},
-		color = {
-				name = L['Color'],
-				type = 'color',
-				disabled = function() return addon.db.profile.theme.currentTheme == 'default' end,
-				order = 50,
-				hasAlpha = true,
-				arg = { "theme", key, "color" },
-			},
 		}
 	}
 	return option
