@@ -38,6 +38,8 @@ local pairs = _G.pairs
 
 -- Backpack and bags
 addon.BACKPACK_COLUMN_WIDTH = 5
+addon.BACKPACK_SCALE = 0.833
+addon.BACKPACK_MAX_HEIGHT = 0.77
 local BAGS = { [BACKPACK_CONTAINER] = BACKPACK_CONTAINER }
 
 if addon.isRetail then
@@ -118,8 +120,6 @@ addon.DEFAULT_SETTINGS = {
 			anchor = { point = "BOTTOMRIGHT", xOffset = -32, yOffset = 200 },
 			Backpack = { point = "BOTTOMRIGHT", xOffset = -32, yOffset = 200 },
 		},
-		scale = 1.0,
-		maxHeight = 0.60,
 		qualityHighlight = true,
 		qualityOpacity = 1.0,
 		dimJunk = true,

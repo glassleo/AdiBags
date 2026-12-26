@@ -366,39 +366,6 @@ local function GetOptions()
 							},
 						}
 					},
-					position = {
-						name = L['Position & size'],
-						type = 'group',
-						order = 100,
-						inline = true,
-						args = {
-							scale = {
-								name = L['Scale'],
-								desc = L['Use this to adjust the bag scale.'],
-								type = 'range',
-								order = 130,
-								isPercent = true,
-								min = 0.1,
-								max = 3.0,
-								step = 0.001,
-								set = function(info, newScale)
-									addon.db.profile.scale = newScale
-									addon:LayoutBags()
-									addon:SendMessage('AdiBags_LayoutChanged')
-								end,
-							},
-							maxHeight = {
-								name = L['Maximum bag height'],
-								desc = L['Adjust the maximum height of the bags, relative to screen size.'],
-								type = 'range',
-								order = 150,
-								isPercent = true,
-								min = 0.30,
-								max = 0.90,
-								step = 0.01,
-							},
-						},
-					},
 				},
 			},
 			theme = {

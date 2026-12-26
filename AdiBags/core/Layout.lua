@@ -65,10 +65,9 @@ local function ManualBagLayout(self)
 end
 
 function addon:LayoutBags()
-	local scale = self.db.profile.scale
 	for index, bag in self:IterateBags() do
 		if bag:HasFrame() then
-			bag:GetFrame():SetScale(scale)
+			bag:GetFrame():SetScale(addon.BACKPACK_SCALE)
 		end
 	end
 	ManualBagLayout(self)
@@ -105,7 +104,6 @@ local function copytable(dst, src)
 end
 
 function addon:ResetBagPositions()
-	self.db.profile.scale = self.DEFAULT_SETTINGS.profile.scale
 	copytable(self.db.profile.positions, self.DEFAULT_SETTINGS.profile.positions)
 	self:LayoutBags()
 end
