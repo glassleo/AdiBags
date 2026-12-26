@@ -10,7 +10,7 @@ This fork manages the backpack and equipped bags, including the reagent bag. Bli
 
 ## Changes
 
-- Column layout is now fixed-width at 8 bag slots per row
+- Backpack columns are five item slots wide
 - Removed the Blizzard sort button
 - Removed the close buttons for bags
 - Removed the ability to hide/show individual categories

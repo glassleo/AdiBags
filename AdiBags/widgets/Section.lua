@@ -350,7 +350,7 @@ function sectionProto:SetSizeInSlots(width, height)
 	if width == 0 or height == 0 then
 		self:SetSize(0.5, 0.5)
 	else
-		if width < 5 then width = 5 end
+		if width < addon.BACKPACK_COLUMN_WIDTH then width = addon.BACKPACK_COLUMN_WIDTH end
 		self:SetSize(
 			SLOT_OFFSET * width - ITEM_SPACING,
 			HEADER_SIZE + SLOT_OFFSET * height - ITEM_SPACING

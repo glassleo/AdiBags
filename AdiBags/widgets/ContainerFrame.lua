@@ -1057,7 +1057,7 @@ function containerProto:FullUpdate()
 	self:Debug('Do FullUpdate')
 
 	local settings = addon.db.profile
-	local columnWidth = settings.columnWidth[self.name]
+	local columnWidth = addon.BACKPACK_COLUMN_WIDTH
 
 	self.ToSortSection:Clear()
 	self:RedispatchAllItems()
