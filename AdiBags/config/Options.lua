@@ -250,16 +250,6 @@ local function CreateBagOptions(name, key)
 				order = 10,
 				arg = { "theme", key, "background" },
 			},
-			insets = {
-				name = L['Insets'],
-				type = 'range',
-				disabled = function() return addon.db.profile.theme.currentTheme == 'default' end,
-				order = 20,
-				min = -16,
-				max = 16,
-				step = 0.1,
-				arg = { "theme", key, "insets" },
-			},
 			border = {
 				name = L['Border'],
 				type = 'select',

@@ -236,7 +236,6 @@ function addon:UpgradeProfile()
 			-- Update the basic theme data.
 			addon.db.profile.theme[key].background = skin.background
 			addon.db.profile.theme[key].border = skin.border
-			addon.db.profile.theme[key].insets = skin.insets
 			addon.db.profile.theme[key].borderWidth = skin.borderWidth
 
 			-- Update font data, taking care not to create a new table as this breaks the font object.
@@ -476,9 +475,5 @@ function addon:GetContainerSkin(containerName)
 	backdrop.bgFile = LSM:Fetch(LSM.MediaType.BACKGROUND, skin.background)
 	backdrop.edgeFile = LSM:Fetch(LSM.MediaType.BORDER, skin.border)
 	backdrop.edgeSize = skin.borderWidth
-	backdrop.insets.left = skin.insets
-	backdrop.insets.right = skin.insets
-	backdrop.insets.top = skin.insets
-	backdrop.insets.bottom = skin.insets
 	return backdrop, r, g, b, a
 end
