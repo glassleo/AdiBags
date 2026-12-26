@@ -158,7 +158,6 @@ addon.DEFAULT_SETTINGS = {
 			},
 		},
 		rightClickConfig = true,
-		autoOpen = true,
 		gridLayout = false,
 	},
 	char = {

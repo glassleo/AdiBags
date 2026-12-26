@@ -216,7 +216,7 @@ do
 	function backpack:AdiBags_InteractingWindowChanged(event, window)
 		if window then
 			self.wasOpen = self:IsOpen()
-			if addon.db.profile.autoOpen and not self.wasOpen then
+			if not self.wasOpen then
 				self:Open()
 			end
 		elseif self:IsOpen() and not self.wasOpen then
