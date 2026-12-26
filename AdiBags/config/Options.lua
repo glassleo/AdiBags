@@ -327,13 +327,6 @@ local function GetOptions()
 				order = 100,
 				disabled = false,
 			},
-			rightClickConfig = {
-				name = L['Right-click to open options'],
-				desc = L['When checked, right-clicking on an empty space of a bag opens the configuration panel.'],
-				width = 'double',
-				type = 'toggle',
-				order = 110,
-			},
 			theme = {
 				name = L['Theme'],
 				type = 'group',

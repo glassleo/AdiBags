@@ -154,7 +154,6 @@ addon.DEFAULT_SETTINGS = {
 				},
 			},
 		},
-		rightClickConfig = true,
 		gridLayout = false,
 	},
 	char = {
